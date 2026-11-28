@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大少年新闻周报 · 2026-11-28</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #1a1a1a; line-height: 1.75;
+    padding: 16px; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* ===== 封面 ===== */
+  .cover {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffb347 100%);
+    color: #fff; padding: 44px 34px; border-radius: 20px;
+    margin-bottom: 26px; box-shadow: 0 12px 32px rgba(255,107,53,0.22);
+    position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -80px; right: 60px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cover-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 5px 14px; border-radius: 20px; font-size: 13px;
+    margin-bottom: 16px; backdrop-filter: blur(4px);
+  }
+  .cover h1 { font-size: 32px; margin-bottom: 18px; letter-spacing: 1px; }
+  .cover .headline {
+    font-size: 19px; line-height: 1.6; font-weight: 500;
+    padding: 16px 20px; background: rgba(255,255,255,0.16);
+    border-radius: 12px; margin-bottom: 20px; backdrop-filter: blur(4px);
+  }
+  .cover .keywords { margin-bottom: 22px; }
+  .cover .keyword {
+    display: inline-block; background: rgba(255,255,255,0.28);
+    padding: 4px 12px; border-radius: 14px; font-size: 13px;
+    margin: 0 8px 8px 0;
+  }
+  .cover .points { list-style: none; }
+  .cover .points li {
+    padding: 8px 0 8px 24px; position: relative; font-size: 15px;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+  }
+  .cover .points li:last-child { border-bottom: none; }
+  .cover .points li::before {
+    content: "▸"; position: absolute; left: 0; opacity: 0.85;
+  }
+
+  /* ===== 栏目 ===== */
+  .category {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px solid #f5f5f5;
+  }
+  .category-title .icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: linear-gradient(135deg, #ff6b35, #f7931e);
+    box-shadow: 0 4px 12px rgba(255,107,53,0.25);
+  }
+  .category-title h2 { font-size: 22px; color: #ff6b35; font-weight: 700; }
+
+  .overview {
+    background: linear-gradient(135deg, #fff8f3 0%, #fff3ec 100%);
+    padding: 20px 22px; border-radius: 14px; margin-bottom: 26px;
+    font-size: 15px; color: #444; line-height: 1.8;
+    border-left: 4px solid #ffb347;
+  }
+
+  /* ===== 重点新闻 ===== */
+  .highlight {
+    padding-top: 24px; margin-top: 24px; border-top: 1px dashed #ebeef2;
+  }
+  .highlight:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+  .highlight h3 {
+    font-size: 18px; margin-bottom: 10px; line-height: 1.5; color: #222;
+  }
+  .highlight .meta {
+    font-size: 13px; color: #999; margin-bottom: 18px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .highlight .meta .source-tag {
+    background: #f5f5f5; color: #666; padding: 2px 10px;
+    border-radius: 10px; font-size: 12px;
+  }
+  .highlight .meta a { color: #ff6b35; text-decoration: none; font-weight: 500; }
+  .highlight .meta a:hover { text-decoration: underline; }
+
+  .dimension {
+    margin-bottom: 12px; padding: 14px 18px;
+    background: #fafbfc; border-radius: 12px;
+    border-left: 4px solid #ddd; transition: background 0.2s;
+  }
+  .dimension:hover { background: #f5f7fa; }
+  .dimension .label {
+    font-weight: 600; font-size: 13px; margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .dimension p { font-size: 14px; color: #333; line-height: 1.8; }
+  .dimension.knowledge { border-left-color: #4a90e2; }
+  .dimension.knowledge .label { color: #4a90e2; }
+  .dimension.history { border-left-color: #8e6e53; }
+  .dimension.history .label { color: #8e6e53; }
+  .dimension.global { border-left-color: #16a085; }
+  .dimension.global .label { color: #16a085; }
+  .dimension.thinking { border-left-color: #9b59b6; }
+  .dimension.thinking .label { color: #9b59b6; }
+  .dimension.subject { border-left-color: #27ae60; }
+  .dimension.subject .label { color: #27ae60; }
+  .dimension.writing { border-left-color: #e67e22; }
+  .dimension.writing .label { color: #e67e22; }
+
+  /* ===== 时事薯条 ===== */
+  .fries-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  .fries-card {
+    background: #fffdf5; border-radius: 12px; padding: 14px 18px;
+    border-left: 4px solid #f5b041;
+  }
+  .fries-card .fries-title {
+    font-size: 15px; font-weight: 600; color: #333; margin-bottom: 6px;
+  }
+  .fries-card .fries-comment {
+    font-size: 13px; color: #666; margin-bottom: 6px;
+  }
+  .fries-card .fries-knowledge {
+    font-size: 12px; color: #d68910;
+    background: #fff8e6; padding: 4px 10px; border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* ===== 副刊 ===== */
+  .supplement {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff; border-radius: 20px; padding: 36px 32px;
+    margin-bottom: 24px; box-shadow: 0 8px 24px rgba(44,62,80,0.2);
+  }
+  .supplement h2 {
+    font-size: 24px; margin-bottom: 10px; display: flex;
+    align-items: center; gap: 10px; color: #fff;
+  }
+  .supplement .topic {
+    font-size: 15px; opacity: 0.85; margin-bottom: 26px;
+    padding-left: 34px;
+  }
+  .perspective {
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 14px;
+    border-left: 3px solid #ffb347;
+    backdrop-filter: blur(4px);
+  }
+  .perspective:last-child { margin-bottom: 0; }
+  .perspective .role {
+    font-size: 13px; font-weight: 600; color: #ffb347;
+    margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .perspective p { font-size: 14px; line-height: 1.85; color: #eaeaea; }
+
+  /* ===== 观点碰撞 ===== */
+  .debate {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .debate h2 {
+    font-size: 22px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; color: #c0392b;
+  }
+  .debate .debate-topic {
+    font-size: 16px; color: #555; margin-bottom: 24px;
+    padding-left: 34px;
+  }
+  .debate-sides {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .debate-sides { grid-template-columns: 1fr; }
+  }
+  .side {
+    padding: 18px 20px; border-radius: 14px; font-size: 14px; line-height: 1.8;
+  }
+  .side-a {
+    background: #eaf4fd; border-left: 4px solid #3498db; color: #2c3e50;
+  }
+  .side-b {
+    background: #fdeaea; border-left: 4px solid #e74c3c; color: #2c3e50;
+  }
+  .side .side-label {
+    font-weight: 700; font-size: 13px; margin-bottom: 8px; display: block;
+  }
+  .side-a .side-label { color: #3498db; }
+  .side-b .side-label { color: #e74c3c; }
+  .stance {
+    background: #f8f9fa; padding: 18px 20px; border-radius: 14px;
+    border-left: 4px solid #95a5a6; font-size: 14px; line-height: 1.8;
+    color: #444;
+  }
+  .stance .stance-label {
+    font-weight: 700; font-size: 13px; color: #7f8c8d;
+    margin-bottom: 8px; display: block;
+  }
+
+  /* ===== 思考题 ===== */
+  .discussion {
+    background: linear-gradient(135deg, #fffbea 0%, #fff5d6 100%);
+    border-radius: 20px; padding: 34px 32px; margin-bottom: 24px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+    border: 1px solid #ffe4a8;
+  }
+  .discussion h2 {
+    font-size: 22px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px; color: #d68910;
+  }
+  .discussion .question {
+    font-size: 17px; font-weight: 600; color: #333;
+    padding: 18px 20px; background: #fff; border-radius: 12px;
+    margin-bottom: 20px; line-height: 1.7;
+    border-left: 4px solid #f5b041;
+  }
+  .hints-title {
+    font-size: 14px; font-weight: 600; color: #d68910;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hints ul { list-style: none; margin-bottom: 20px; }
+  .hints li {
+    padding: 8px 0 8px 22px; position: relative;
+    font-size: 14px; color: #555;
+  }
+  .hints li::before {
+    content: "○"; position: absolute; left: 0; color: #f5b041;
+    font-weight: bold;
+  }
+  .writing-tips {
+    background: #fff; border-radius: 12px; padding: 16px 20px;
+  }
+  .writing-tips p { font-size: 14px; color: #555; line-height: 1.8; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center; color: #999; font-size: 13px;
+    padding: 32px 0 12px; line-height: 1.8;
+  }
+  footer .brand { color: #ff6b35; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ 封面导读 ============ -->
+  
+  <header class="cover">
+    <div class="cover-badge">📅 2026-11-28 · 每周六更新</div>
+    <h1>📰 大少年新闻周报</h1>
+    <div class="headline">深圳APEC见证中国开放新篇，中巴航天员共赴天宫</div>
+    
+    <div class="keywords">
+      <span class="keyword"># APEC深圳</span><span class="keyword"># 中巴航天合作</span><span class="keyword"># 经济韧性</span><span class="keyword"># 文化自信</span><span class="keyword"># 教育辟谣</span>
+    </div>
+    
+    
+    <ul class="points">
+      <li>习近平出席APEC会议，深圳时刻彰显中国开放决心</li><li>中巴航天员将联合飞行，中国空间站首迎外籍航天员</li><li>神二十四成功发射，遥感五十号04星入轨</li><li>全国规上工业企业利润同比增长20.1%</li><li>新版九年级教材网传错误系盗版，正版尚未出版</li>
+    </ul>
+    
+  </header>
+  
+
+  <!-- ============ 各栏目 ============ -->
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔥</div>
+      <h2>头条</h2>
+    </div>
+
+    <div class="overview">本周头条聚焦大国外交与高层动态。习近平主席出席亚太经合组织第三十三次领导人非正式会议，深圳再次成为世界瞩目的焦点，一系列主场外交活动展现中国推动构建亚太命运共同体的担当。同时，习近平主席同巴基斯坦总统就中巴航天员联合飞行互致贺电，标志着中国航天国际合作迈出新步伐。国内方面，李强总理主持召开国务院常务会议，部署近期重点工作；《习近平的文化情缘》在斯里兰卡播出，人权论述摘编研讨会在曼谷举行，文化与人权议题的国际交流持续深化。此外，纪念孙中山先生诞辰160周年讲话单行本出版，红领巾宣讲进课堂等活动，体现了对历史与青少年思想教育的重视。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>习近平：大国良性互动不是选择题，而是必答题</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/xtt/202611/t20261128_20068142.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>大国良性互动是指大国之间通过对话、合作等方式管理分歧、拓展合作，避免冲突对抗。这一表述强调大国关系对全球稳定与发展的重要性。当前国际形势下，大国竞争加剧，但气候变化、公共卫生等全球性问题需要大国协调。中国提出构建新型国际关系，倡导相互尊重、公平正义、合作共赢。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>冷战期间，美苏两个超级大国长期对抗，引发多次危机。冷战结束后，大国关系经历调整，但竞争从未停止。近年来，中美关系起伏，但双方仍保持沟通。中国始终主张大国应加强协调，共同应对全球挑战，这一立场是一贯的。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国通过盟友体系维持影响力，欧盟强调战略自主，俄罗斯注重地缘安全。中国则推动多边主义，倡导大国合作。不同国家对于大国互动的理解存在差异，但避免直接冲突是共同底线。中国的位置是积极构建伙伴关系，扩大合作面。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>大国良性互动是理想还是现实？从现实主义角度看，大国竞争难以避免；从自由主义角度看，制度合作可以缓解竞争。关键在于如何定义“良性”。是仅仅避免战争，还是包括合作解决全球问题？中国提出的“必答题”意味着大国负有特殊责任，但如何确保责任落实？这需要国际机制和共识。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中思想政治必修4《当代国际政治与经济》第四单元·国际组织与全球治理；人教版高中历史必修《中外历史纲要（下）》第九单元·当代世界发展特点与主要趋势。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“合作共赢”“责任与担当”“变局中的选择”等主题作文。开头示例：当世界站在十字路口，有人选择筑墙，有人选择架桥。习近平主席一句“大国良性互动不是选择题，而是必答题”，道出了时代对大国责任的呼唤。历史反复证明，对抗没有赢家，合作才能共创未来。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>习近平同巴基斯坦总统扎尔达里就中巴航天员执行联合飞行任务互致贺电</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/xtt/202611/t20261125_20067712.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中巴航天员联合飞行任务是指巴基斯坦航天员搭乘中国飞船进入中国空间站，开展科学实验。这是中国空间站首次迎来外籍航天员，标志着中国载人航天国际合作迈出重要一步。中国空间站已向所有联合国会员国开放，多个国家的项目入选。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国载人航天工程自1992年立项，从无人到载人，从短期驻留到长期驻留，逐步发展。2011年天宫一号发射，2021年天宫空间站开始建造，2022年建成。中国一直表示空间站欢迎国际合作，此次联合飞行是承诺的兑现。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>国际空间站由美俄欧日加等多国合作，但中国未参与。中国空间站独立建成后，向世界开放，已有17国9个项目入选。巴基斯坦是首个参与联合飞行的国家。这体现了中国在航天领域的开放态度，也提升了发展中国家在航天领域的参与度。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>航天国际合作的意义何在？一方面，共享资源和技术可以加速科学发现；另一方面，航天合作也是外交工具，增进国家间互信。但合作也面临技术保密、安全等挑战。中国空间站开放模式与美国主导的国际空间站有何不同？是否更注重发展中国家？这值得思考。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中地理必修1第一章·宇宙中的地球；人教版初中物理八年级上册第六章·质量与密度（拓展至航天器材料）；人教版高中思想政治必修4《当代国际政治与经济》第四单元·国际组织与全球治理。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“开放合作”“科技强国”“人类命运共同体”等主题作文。开头示例：当巴基斯坦航天员与中国同行并肩漂浮在“天宫”舱内，他们不仅书写了本国航天史，更标注了人类合作的新高度。太空探索从来不是独行，中国空间站向世界敞开大门，正是构建人类命运共同体的生动实践。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🇨🇳</div>
+      <h2>中国</h2>
+    </div>
+
+    <div class="overview">本周中国栏目呈现国内发展的多维图景。神舟二十四号成功发射、遥感五十号04星入轨，能源技术攻关取得突破，多领域捷报频传彰显科技自立自强。天津城市发展密码、伊春老林区焕发青春活力等报道，展现区域协调与生态转型的实践。全面从严治党新征程、抓住“关键少数”等理论文章，强调党的建设对高质量发展的保障作用。制度型开放、全国一盘棋潜能等议题，则从宏观层面解读中国经济的韧性与开放决心。河湖安澜、碧水长流聚焦生态文明建设。整体来看，本周中国栏目既有硬核科技成就，也有治理能力与生态文明的软实力展示。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>神二十四成功发射、能源技术攻关突破 本周我国多领域捷报频传</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202611/t20261128_20068147.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>神舟二十四号载人飞船成功发射，是中国空间站应用与发展阶段的又一次载人飞行任务。能源技术攻关突破可能指新型储能、氢能或核能技术。这些进展反映了中国在航天和能源领域的持续投入和创新能力。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国载人航天从1999年神舟一号无人试验，到2003年杨利伟首飞，再到空间站常态化运营，走过二十多年。能源技术方面，中国从煤炭为主到大力发展可再生能源，风电、光伏装机容量世界第一。这些成就是长期积累的结果。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国航天局主导国际空间站，并计划重返月球；欧洲在绿色能源领域领先；日本在氢能技术有优势。中国在航天和新能源领域快速追赶，部分领域已领先。但原始创新和核心技术仍有差距，国际合作与竞争并存。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>科技突破如何惠及普通人？航天技术衍生出许多民用产品，如尿不湿、净水器。能源技术突破则直接关系电价和空气质量。但科技投入巨大，如何平衡短期民生和长期竞争力？此外，科技发展也带来伦理和安全挑战，需要前瞻性治理。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中物理九年级全一册第二十二章·能源与可持续发展；人教版高中物理必修2第六章·万有引力与航天；人教版高中化学必修2第四章·化学与自然资源的开发利用。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“创新驱动”“科技改变生活”“奋斗与梦想”等主题作文。开头示例：当神舟二十四号划破夜空，当新型储能技术取得突破，中国科技创新的脚步从未停歇。这些捷报不仅是实验室里的数据，更是国家实力的注脚，激励着每一位追梦人。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>我国成功发射遥感五十号04星</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202611/t20261128_20068135.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>遥感卫星用于对地观测，可获取地表图像和數據，应用于国土普查、农作物估产、环境监测、防灾减灾等领域。遥感五十号04星是中国遥感系列卫星的新成员，组网后可提高观测时效和覆盖范围。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国遥感卫星起步于20世纪70年代，从返回式卫星到传输型遥感卫星，再到高分辨率对地观测系统重大专项，能力不断提升。2010年启动的高分专项使中国遥感卫星分辨率达到亚米级。如今遥感卫星已实现系列化、业务化运行。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国陆地卫星系列和欧洲哨兵系列提供全球免费数据，商业遥感公司如Maxar提供高分辨率影像。中国遥感卫星在数量和技术上进步迅速，并推动数据共享，为全球环境治理提供公共产品。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>遥感数据如何改变生活？它可以帮助农民精准施肥，帮助政府评估灾害损失，但也引发隐私担忧。数据开放与国家安全如何平衡？商业航天的发展让遥感数据更易获取，但也可能被滥用。这需要法律和伦理规范。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中地理必修1第四章·地貌（遥感影像判读）；人教版初中地理八年级上册第三章·中国的自然资源（遥感监测资源）；人教版高中信息技术必修1第四章·数据与计算（遥感数据处理）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“科技守护家园”“数据的力量”“创新与责任”等主题作文。开头示例：当遥感五十号04星传回第一幅影像，山川河流尽收眼底。这颗卫星不仅是技术的结晶，更是守护国土、服务民生的“天眼”。科技的价值，在于让生活更美好。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌍</div>
+      <h2>世界</h2>
+    </div>
+
+    <div class="overview">本周世界栏目涵盖国际政治、经济与社会议题。广州国际汽车展览会开幕，展现中国汽车市场的开放与活力；“欧洲优先”侵蚀全球汽车业健康，则揭示贸易保护主义的隐忧。国际人士敦促日本正视侵略历史，反映历史问题仍是地区关系的敏感点。特朗普寻求与伊朗达成永久性协议、泽连斯基承认在利比亚行动未与欧洲协调、袭击疑云笼罩四国等事件，凸显中东与欧洲地缘政治的复杂博弈。法国勒庞上台可能冲击欧洲一体化、日本首位休产假女市长奖金争议，则从政治与社会角度呈现多元价值观碰撞。一堂开在海外的思政课，则体现了中国教育走出去的尝试。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>国际人士：应敦促日本正视侵略历史 履行国际义务</h3>
+      <div class="meta">
+        <span class="source-tag">中国青年网</span>
+        <a href="https://news.youth.cn/jsxw/202611/t20261126_16984987.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>日本侵略历史主要指20世纪上半叶日本军国主义发动的对外侵略战争，包括侵华战争和太平洋战争，给亚洲各国带来深重灾难。战后国际秩序通过《开罗宣言》《波茨坦公告》等文件对日本战争责任作出规定。但日本国内部分势力至今否认侵略、美化战犯，引发邻国不满。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>1945年日本战败投降，接受《波茨坦公告》，承诺忠实履行国际义务。但冷战时期美国出于战略需要，未彻底清算日本军国主义，一些战犯重返政坛。此后日本教科书问题、参拜靖国神社等事件反复出现，成为与邻国关系的症结。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>德国战后彻底反省历史，领导人多次道歉，赢得国际信任。日本则缺乏类似彻底反省，导致与中韩等国关系紧张。国际社会普遍认为，正视历史是战后和解的前提。日本作为联合国会员国，有义务遵守国际共识。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>历史问题为何影响现实？因为历史认知关乎国家间的信任。日本若不能正视历史，邻国自然担忧其未来走向。但历史问题也容易被政治利用，成为外交博弈工具。如何在铭记历史的同时面向未来？需要勇气和智慧，也需要国际社会的共同督促。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中历史八年级上册第六单元·中华民族的抗日战争；人教版高中历史必修《中外历史纲要（上）》第八单元·中华民族的抗日战争和人民解放战争；人教版高中思想政治必修4《当代国际政治与经济》第四单元·国际组织与全球治理。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“铭记历史”“和平与发展”“责任与担当”等主题作文。开头示例：历史是一面镜子，照见过去，也映照未来。当国际人士呼吁敦促日本正视侵略历史，我们听到的不仅是对过去的追问，更是对和平的守护。唯有正视历史，才能赢得信任，走向未来。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>特朗普称寻求与伊朗达成一项永久性协议</h3>
+      <div class="meta">
+        <span class="source-tag">中国青年网</span>
+        <a href="https://news.youth.cn/gj/202611/t20261122_16978133.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>伊朗核问题是国际社会关注的焦点。2015年伊朗与六国达成《伊核全面协议》，伊朗限制核活动换取制裁解除。2018年美国单方面退出协议并重启制裁，伊朗逐步突破协议限制。特朗普称寻求永久性协议，意味着试图解决伊核问题的长期框架。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>美伊关系自1979年伊朗伊斯兰革命后长期敌对。核问题源于伊朗秘密核活动被发现。多年谈判达成协议，但美国退出后局势紧张。拜登政府曾试图恢复协议未果。特朗普此番表态可能意味着政策调整，但前景不明。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>欧盟、俄罗斯、中国等主张维护伊核协议，通过外交解决。以色列和沙特等地区国家则对伊朗持强硬态度。美国政策反复影响国际信任。中国在伊核问题上主张政治解决，维护中东和平稳定。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>永久性协议是否可行？国际协议往往需要兼顾各方利益，而美伊互信极低。美国国内政治变化可能影响协议持续性。伊朗核能力已提升，谈判筹码变化。此外，中东地缘竞争复杂，协议需考虑地区安全。真正的永久性协议需要包容性框架。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中历史必修《中外历史纲要（下）》第九单元·当代世界发展特点与主要趋势；人教版高中思想政治必修4《当代国际政治与经济》第四单元·国际组织与全球治理。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“对话与协商”“和平的代价”“国际关系中的信任”等主题作文。开头示例：当特朗普宣称寻求与伊朗达成永久性协议，中东上空似乎透出一丝曙光。然而，历史的伤痕与现实的博弈让这条路充满荆棘。国际关系中的信任，从来不是一纸协议就能建立，它需要诚意与行动。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔬</div>
+      <h2>科学</h2>
+    </div>
+
+    <div class="overview">本周科学栏目亮点纷呈。中巴航天员携手赴“天宫”，中国空间站首迎外籍航天员，标志着载人航天国际合作进入新阶段，巴基斯坦各界热议，体现航天惠及全球更多群体。“中国科技第一展”在深圳开幕，雄安卫星AIT中心投入运行，展示中国科技创新基础设施的加速布局。2026“人工智能+”产业生态大会将在京举办，20场论坛助推AI应用落地。探索浩瀚宇宙、建设航天强国等报道，持续聚焦航天梦想。此外，中国学龄儿童脑智发育队列研究项目推进会在渝举行，关注青少年脑科学与教育；AI时代为何还需要一份报纸，则引发对信息素养与深度阅读的思考。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>“天宫”首迎外籍航天员，开启哪些新探索？</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202611/t20261126_20067821.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中国空间站“天宫”迎来首位外籍航天员，标志着中国载人航天国际合作进入新阶段。外籍航天员将参与科学实验和技术试验，促进文化交流。中国空间站已面向联合国所有会员国开放，多个国际合作项目已入选。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国载人航天工程实施以来，始终坚持独立自主与开放合作相结合。2018年，中国与联合国外空司联合发布机会公告，提供空间站实验资源。此后，多国项目入选。此次外籍航天员飞行是合作深化的体现，也是中国航天自信的展示。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>国际空间站由多国合作运营，但中国未参与。中国空间站独立建成后，主动开放，为发展中国家提供机会。美国主导的阿尔忒弥斯计划也有国际合作。不同合作模式反映不同理念：中国强调共商共建共享。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>航天国际合作带来什么？科学上，共享数据和样本；政治上，增进互信；经济上，分摊成本。但合作也面临技术安全、知识产权等挑战。中国空间站开放模式是否可持续？如何平衡开放与自主？这需要制度设计。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中地理必修1第一章·宇宙中的地球；人教版高中物理必修2第六章·万有引力与航天；人教版高中思想政治必修4《当代国际政治与经济》第四单元·国际组织与全球治理。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“开放合作”“人类命运共同体”“探索未知”等主题作文。开头示例：当外籍航天员踏入“天宫”，中国空间站真正成为全人类的太空家园。从独立自主到开放合作，中国航天用行动诠释了“天下一家”的理念。探索宇宙，人类需要携手同行。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>雄安卫星AIT中心正式投入运行</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202611/t20261127_20067942.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>AIT即卫星总装、集成与测试，是卫星研制的重要环节。雄安卫星AIT中心投入运行，意味着雄安新区在空天信息产业布局上迈出关键一步。该中心将支撑卫星批量化生产，降低成本，提高效率，助力中国商业航天发展。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>雄安新区2017年设立，定位为创新驱动发展引领区。空天信息产业是雄安重点发展的产业之一。此前，中国卫星研制主要在北京等地，AIT中心在雄安建设，是疏解北京非首都功能、推动京津冀协同发展的举措。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国 SpaceX 通过星链计划实现卫星批量化生产，降低成本。欧洲也在推动卫星星座建设。中国商业航天快速发展，卫星互联网纳入新基建。雄安AIT中心将提升中国卫星制造能力，参与全球竞争。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>卫星批量化生产会带来什么？一方面，降低发射成本，促进通信、遥感应用普及；另一方面，太空轨道资源竞争加剧，太空垃圾问题突出。商业航天蓬勃发展，如何规范管理？国际合作与竞争如何平衡？这需要全球治理。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中地理必修1第一章·宇宙中的地球；人教版初中物理八年级上册第六章·质量与密度（卫星材料）；人教版高中思想政治必修2《经济与社会》第三单元·经济发展与社会进步（创新驱动）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“创新驱动”“区域协调发展”“仰望星空”等主题作文。开头示例：在雄安新区，一座卫星AIT中心悄然运行，它将一颗颗卫星送入苍穹。从北京非首都功能疏解到空天产业集聚，雄安的故事是中国创新发展的缩影。星空之下，梦想正在生长。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🎨</div>
+      <h2>文化</h2>
+    </div>
+
+    <div class="overview">本周文化栏目展现传统与现代的交融。土耳其媒体人走访新疆，亲口戳穿西方谎言，以亲身经历传递真实新疆面貌。历史性会晤里的历史与未来、大国外交中的文化印记，从外交视角挖掘文化符号的意义。文化中国行·听小雪，以节气为线索传承中华时序文化。非遗扎染润童心、公益秋假托管学非遗、博物馆研学等报道，聚焦青少年与传统文化的亲密接触。第四次全国文物普查总体完成，首届历史经典产业博览会观察，则从保护与创新两个维度关注文化遗产。安徽三条高铁同日开通，五县告别不通高铁历史，虽是交通新闻，也折射区域文化连通的新机遇。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>逛完博物馆、听完木卡姆，土耳其媒体人走访新疆多地，亲口戳穿西方谎言</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202611/t20261125_20067649.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>新疆木卡姆是维吾尔族传统音乐套曲，被列入联合国教科文组织人类非物质文化遗产代表作名录。土耳其媒体人走访新疆多地，亲眼看到社会稳定、文化繁荣，与西方一些媒体渲染的“文化灭绝”截然不同。这体现了实地考察对破除偏见的重要性。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>新疆自古以来就是多民族聚居地区，各民族文化交融。新中国成立后，新疆经济社会发展取得巨大成就。但近年来，西方一些势力炮制涉疆谎言，企图抹黑中国。真相需要被看见，越来越多国际人士实地走访，讲述真实新疆。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>西方媒体在涉疆报道上常带有意识形态偏见，而发展中国家媒体更倾向于客观报道。土耳其作为伊斯兰国家，其媒体人的见闻具有特殊说服力。这反映了国际舆论场的复杂性，也说明真相需要多方传播。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>为什么西方媒体会制造涉疆谎言？背后是地缘政治和意识形态竞争。但谎言终究会被戳穿。实地走访是破除偏见的好方法，但并非人人都有机会。如何让真实信息更广泛传播？需要创新传播方式，也需要更多国际友人发声。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中历史八年级下册第四单元·民族团结与祖国统一；人教版高中思想政治必修4《当代国际政治与经济》第三单元·经济全球化（文化多样性）；人教版初中地理八年级下册第五章·中国的地理差异（新疆）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“真相与偏见”“文化多样性”“民族团结”等主题作文。开头示例：当土耳其媒体人走进新疆的博物馆，聆听木卡姆的旋律，他们看到的不是西方媒体笔下的“黑暗”，而是阳光下的笑脸。真相不会沉默，它需要被看见，更需要被传递。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>文化中国行丨听·小雪</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202611/t20261122_20067269.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>小雪是二十四节气中的第二十个节气，标志着天气渐寒，降水形式由雨转雪。二十四节气是中国古人通过观察太阳周年运动，认知时令、气候、物候变化规律形成的知识体系，被列入联合国教科文组织人类非物质文化遗产代表作名录。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>二十四节气起源于黄河流域，春秋战国时期已具雏形，秦汉时期完全确立。它指导农业生产，影响日常生活，是中华农耕文明的重要遗产。2016年，二十四节气被列入人类非遗名录，成为全人类共同的文化财富。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>世界其他文明也有类似的节气或季节划分，如欧洲的“物候历”。但二十四节气以其完整体系和深远影响独树一帜。中国在非遗保护方面积极作为，二十四节气传承活动丰富，体现了对传统文化的重视。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>节气文化在现代社会有何意义？它提醒我们顺应自然、尊重规律。在气候变化背景下，节气是否还能准确反映物候？这需要科学观察。同时，节气文化也是连接海内外华人的情感纽带。如何让年轻人爱上节气？需要创新表达。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中地理八年级上册第二章·中国的气候（节气与气候）；人教版初中语文八年级下册第一单元·民俗（文化传承）；人教版高中地理必修1第一章·地球的运动（太阳周年运动）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>可用于“传统文化”“人与自然”“时间的智慧”等主题作文。开头示例：小雪时节，北风渐起，雪花飘落。二十四节气，是古人留给我们的时间密码，它告诉我们何时播种、何时收获。在快节奏的现代生活中，聆听节气的声音，或许能让我们找回与自然相处的从容。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">📖</div>
+      <h2>教育</h2>
+    </div>
+
+    <div class="overview">本周教育栏目关注政策、实践与辟谣。五部门联合发文支持技工教育发展，卓越工程师培养改革五年实践成果申请学位展示专区上线，体现职业教育与工程教育的改革深化。第七届“用英语讲中国故事大会”在清华启动，推动青少年国际传播能力培养。山东青岛移动普法课堂进校园、浙江长兴校园招聘、山东高青“鼓”舞童心等，展示基层教育的多元活动。把运动的快乐传递给每个学生、大别山间的教育“合奏”，聚焦学生身心健康与教育均衡。新版九年级教材网传错误系盗版、正版尚未出版，全国教育辟谣平台及时澄清，提醒师生家长通过正规渠道获取教材。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>五部门联合发文支持技工教育发展</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202611/t20261128_2111547741.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>技工教育是我国职业教育的重要一支，主要由技工学校、高级技工学校、技师学院承担，培养的是能上手操作的技术技能人才，比如数控机床操作、新能源汽车维修、工业机器人调试等。长期以来，技工院校在学历认可、经费投入、师资建设上比普通职业院校更“弱势”。这次五部门联合发文，意味着从国家层面给技工教育“撑腰”，涉及资金、编制、校企合作等多个方面。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>很多同学和家长心里有一条隐形鄙视链：普高优于职高，职高优于技校。但现实中，一些高级技师的收入和社会需求并不比本科生低。政策在“抬高”技工教育，可社会观念能同步跟上吗？如果未来你身边有同学选择技校，你会怎么看？是政策改变观念，还是观念倒逼政策，这道题值得想一想。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级上册第四单元·维护国家利益（涉及国家人才战略与劳动者权益）；人教版九年级下册第五单元·走向未来的少年（职业选择与人生规划）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：当“大国工匠”四个字越来越多地出现在新闻里，我们是否想过，那些让高铁飞驰、让火箭升空的双手，是在什么样的课堂里练成的？最近，五个部门联合发文支持技工教育发展，这条看似“离中学生很远”的新闻，其实正悄悄改写着许多同龄人的人生选项。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>把运动的快乐传递给每个学生</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202611/t20261128_2111547739.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>近年来，国家持续推进“学生体质健康提升”行动，要求保障中小学生每天校内体育活动时间不少于1小时，并推动“每天一节体育课”试点。但现实中，一些学校存在“课间圈养”、体育课被挤占的现象。这篇报道关注的正是如何让体育从“应试项目”回归“快乐本身”——不是为考试而跑，而是让每个学生，包括不爱运动的孩子，都能找到适合自己的运动方式。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>体育课到底是为了“达标”还是为了“喜欢”？如果体育中考分值提高，学校和家长更重视体育了，但这种重视是真正的健康意识，还是又一次“应试化”？有同学说：“我跑步不行，但打羽毛球很开心。”那么，评价一个学生的体育水平，该用统一标准，还是允许“各有所长”？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级上册第二单元·遵守社会规则（涉及规则与公平）；人教版九年级上册第一单元·富强与创新（涉及健康中国战略）；体育与健康人教版八年级全一册·体育与健康理论知识</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：下课铃一响，操场上有人冲向篮球架，有人绕着跑道慢跑，也有人站在角落不知道该做什么。体育课对每个人来说，感受并不一样。最近一篇报道提出：要把运动的快乐传递给“每个”学生——注意，是每个，而不只是跑得最快的那几个。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">⚽</div>
+      <h2>体育</h2>
+    </div>
+
+    <div class="overview">本周体育栏目兼顾竞技、青训与产业。短池游泳世锦赛将在“水立方”启幕，千余名高手劈波斩浪；2031年和2035年女足世界杯举办地揭晓，女足运动持续升温。全国青少年足球训练工作会议在京召开，国家足球青训中心挂牌一周年，为重塑青训根基写下新注脚。全国青少年体育俱乐部管理人员培训班收官，航模运动锻造青少年综合素养，体现青少年体育多元化发展。长三角探寻体育产业协同新路径，把体育“一阵火”变消费“长久热”，关注体育经济与消费联动。明晰司法适用标准、筑牢反兴奋剂防线，则从法治层面保障体育公平。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>全国青少年足球训练工作会议在京召开</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/ywzx/2026/1127/717660.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>青少年足球训练是足球人才培养的“塔基”。我国近年来推进体教融合，鼓励校园足球与职业青训体系衔接，建设足球特色学校，完善从小学到高中的联赛体系。但青训也面临难题：学业与训练如何平衡？基层教练数量和质量够不够？这次全国会议正是要解决这些“卡脖子”问题，让有天赋的孩子不被埋没，也不因踢球而放弃学业。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>“踢球”和“读书”一定是对立的吗？有人说，中国的梅西可能正在教室里写作业。如果青训体系不能和升学通道打通，很多家长就不敢让孩子走足球这条路。反过来想：如果所有孩子都被要求“两条腿走路”，会不会反而两头都顾不上？体教融合的难点，也许不在球场，而在我们怎么定义“成功”。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级上册第三单元·勇担社会责任（涉及团队合作与责任担当）；人教版九年级下册第三单元·走向未来的少年（涉及职业规划）；体育与健康人教版七年级全一册·足球模块</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：一个十岁的男孩在放学后奔向球场，他的书包里装着数学作业，脚下是一双磨旧的球鞋。他喜欢踢球，但妈妈总说“先把成绩搞好”。最近，全国青少年足球训练工作会议在北京召开，讨论的正是像他这样的孩子——怎样才能既不耽误学习，又不辜负热爱。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>明晰司法适用标准 筑牢反兴奋剂防线——国家体育总局政策法规司负责人解读反兴奋剂司法解释</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/ywzx/2026/1127/717653.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>反兴奋剂不只是体育界的“家规”，还涉及法律责任。我国《体育法》和《反兴奋剂条例》明确禁止使用禁用物质和方法，而最高人民法院的司法解释进一步明确了相关行为的刑事、民事法律适用标准，比如生产、销售兴奋剂，引诱、教唆运动员使用等行为可能构成犯罪。这意味着反兴奋剂从“行业处罚”走向“法律追责”，防线更牢固。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>运动员使用兴奋剂，是“个人选择”还是“伤害公平”？有人觉得，只要没被查到，用一点“补品”没什么大不了。但兴奋剂损害的不只是运动员自己的身体，还有对手的努力和观众的信任。更进一步：如果教练或家长逼迫未成年人使用，责任该由谁承担？法律的介入，能不能真正挡住那些“赢在起跑线”的诱惑？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级下册第四单元·崇尚法治精神（涉及公平正义）；人教版九年级上册第二单元·民主与法治（涉及依法治国）；道德与法治八年级上册第二单元·遵守社会规则</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：领奖台上，金牌闪闪发光。但如果这枚金牌背后藏着违禁药物，它还配得上掌声吗？最近，国家体育总局解读了反兴奋剂相关的司法适用标准，把“兴奋剂”从体育圈的内部问题，变成了法律面前的是非题。这场看不见的较量，比的是规则，更是良心。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">💰</div>
+      <h2>经济</h2>
+    </div>
+
+    <div class="overview">本周经济栏目传递稳中向好的信号。10月份全国规上工业企业利润同比增长20.1%，经济活力足、消费市场旺，服务消费升温带动服务业加速提质扩容。从世界经济版图看中国经济之韧，8000亿元“金融活水”从哪来到哪去，解析宏观政策与金融支持实体经济的路径。“投资于人”促进就业高质量发展，电子商务助力经济向新向优，体现新动能培育。甘肃、浙江等地把民生实事办到群众心坎上，服务新就业群体。重庆赋能新兴产业培育具身智能机器人人才，“芯”力量走向产业一线，贵州黔西实训强技订单就业，展示教育链与产业链的衔接。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>8000亿元“金融活水”从哪来？到哪去？</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202611/t20261126_20067814.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“金融活水”是形象的比喻，指通过货币政策工具释放的资金。8000亿元通常来自央行通过降准、再贷款等工具向市场注入的流动性，最终流向实体经济——比如小微企业贷款、科技创新、绿色产业、基础设施建设等。它的逻辑是：银行手里钱多了、成本低了，就更愿意放贷给企业，企业有钱就能扩大生产、招人，经济就“活”起来。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>钱从央行出来，经过银行，再到企业，最后变成工资和商品——这条链条上，哪一环最容易“堵住”？如果银行担心风险不敢放贷，或者企业拿到钱不去搞生产而是去炒房，那“活水”还活吗？所以，光看“放了多少水”不够，还要看“水流到了哪块田”。这也提醒我们：看经济新闻，不能只看数字大小。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版九年级下册第一单元·我们共同的世界（涉及经济全球化）；人教版八年级上册第四单元·维护国家利益（涉及经济发展）；高中思想政治必修2《经济与社会》第二单元·经济发展与社会进步</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：8000亿元是什么概念？如果把它换成一元纸币首尾相接，能绕地球好几圈。但新闻里说的不是“发钱”，而是“金融活水”——这笔钱从哪儿来、又流向了哪些工厂和店铺，才是真正值得追问的问题。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>“投资于人”促进就业高质量发展</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202611/t20261123_20067320.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“投资于人”是近年来经济政策的重要理念，指把资金投向教育、医疗、职业技能培训、社会保障等领域，提升人的能力和生活质量，而不是只投厂房和设备。对就业而言，这意味着通过职业培训让劳动者掌握新技能，通过公共服务降低生活负担，让人“敢消费、能发展”。它背后是“人力资本”理论：人的知识和技能，本身就是一种能带来回报的资本。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>过去我们常说“要想富，先修路”，修的是看得见的路。现在说“投资于人”，修的是看不见的“能力之路”。问题来了：培训一个工人学新技能，和建一座工厂相比，哪个回报更快？哪个回报更久？如果企业不愿意花钱培训员工（怕人跳槽），政府该不该“买单”？这其实是在问：谁该为一个人的成长负责？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级上册第四单元·维护国家利益（涉及劳动与就业）；人教版九年级下册第三单元·走向未来的少年（涉及职业准备）；高中思想政治必修2《经济与社会》第三单元·就业与创业</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：如果有一笔钱，你会用来买一台新机器，还是送一位工人去学新技术？听起来像选择题，其实是一个国家的发展题。最近，“投资于人”成了经济新闻里的热词——它说的不是盖楼修路，而是把钱花在人身上，让人成为最好的“基础设施”。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌟</div>
+      <h2>人物</h2>
+    </div>
+
+    <div class="overview">本周人物栏目聚焦青年成长与榜样力量。从《小喇叭》的温暖到新时代少年的模样，一份礼物、两代童声，传递代际之间的温暖与期待。从APEC到中国乡野，十国青年眼中的现代化“微观样本”，以青年视角观察中国式现代化。长征“制胜之道”何以照亮青年的路，让青年话语成为理论传播的增量，关注青年思想引领。艾滋病离青少年“那么远，这么近”，提醒健康教育的紧迫性。第八届中国青年志愿服务项目大赛、二〇二六上合组织青年发展论坛，展现青年参与社会治理与国际交流的热情。李林：雁北烽火里的巾帼英雄，让困境青少年拥有仰望梦想的力量，航模运动锻造青少年综合素养，从历史与当下两个维度诠释青春担当。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>长征“制胜之道”何以照亮青年的路</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzcg/xwy/wzxw/202611/t20261127_2111547272.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>1934年至1936年的长征，红军跨越十余省、翻雪山过草地，行程约二万五千里。长征精神常被概括为坚定信念、不怕牺牲、独立自主、顾全大局、依靠群众。今天讲长征，不是让学生背年份，而是理解：在极端困难的条件下，一支队伍靠什么做出正确决策、保持凝聚力。这对今天面对学业压力、团队合作、人生选择的青年，依然有现实参照。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>有人会问：长征的故事离我们太远了，那时候没有手机、没有考试，能比吗？但换个角度想，长征中红军面对的是“信息不足、资源匮乏、前路不明”，这不正是我们做人生选择时的处境吗？所谓“制胜之道”，也许不是某个神奇战术，而是在不确定中坚持判断、在困难中彼此支撑。你觉得，今天的青年最需要继承长征精神里的哪一点？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>统编版八年级上册第五单元·中国工农红军长征（历史）；统编版九年级上册第一单元·踏上强国之路（道德与法治，涉及民族精神）；统编版语文八年级上册·《红星照耀中国》名著导读</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：九十年前，一群年轻人穿着草鞋走过雪山草地，不知道明天会不会有敌人，也不知道终点在哪里。九十年后，另一群年轻人在教室里为一道数学题发愁，为一次选择犹豫。时代变了，但“在不确定中往前走”这件事，好像从来没有变过。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>艾滋病离青少年“那么远，这么近”</h3>
+      <div class="meta">
+        <span class="source-tag">中国青年网</span>
+        <a href="https://news.youth.cn/sh/202611/t20261128_16987930.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>艾滋病由人类免疫缺陷病毒（HIV）引起，主要传播途径为性传播、血液传播和母婴传播，日常接触如握手、共餐、蚊虫叮咬不会传播。近年来，我国青年学生新报告感染病例中，性传播占绝大多数，其中不少是通过网络社交结识后发生无保护性行为。这一现象提醒我们：青少年防艾教育不能停留在“洁身自好”的口号上，而要讲清楚传播原理、检测途径和暴露后阻断等科学知识。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>很多同学觉得“艾滋病是别人的事”，可新闻标题偏偏说“那么远，这么近”。为什么“近”？因为风险往往藏在“我以为没事”的侥幸里。另一方面，如果身边有感染者，你会和他同桌吃饭吗？恐惧常常来自无知。防艾教育真正要教的，也许不只是“保护自己”，还有“不歧视他人”。这两件事，哪一件更难做到？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级下册第四单元·崇尚法治精神（涉及平等与尊重）；生物人教版八年级下册第八单元·健康地生活（传染病与免疫）；人教版九年级下册·道德与法治（涉及生命教育与自我保护）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：在一节班会课上，老师问：“如果班里有同学感染了艾滋病，你会和他一起吃饭吗？”教室里安静了几秒。有人说“会”，有人说“不知道”。最近一篇报道的标题是——艾滋病离青少年“那么远，这么近”。远和近之间，隔着的可能不是病毒，而是我们愿不愿意认真了解它。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🍟</div>
+      <h2>时事薯条</h2>
+    </div>
+
+    
+
+    
+    
+    <div class="fries-grid">
+      
+      <div class="fries-card">
+        <div class="fries-title">中巴航天员共赴天宫</div>
+        <div class="fries-comment">💬 中国空间站首次迎来外籍航天员，合作共赢的太空新篇。</div>
+        <span class="fries-knowledge">📚 中国空间站是国家级太空实验室，体现我国航天实力（地理·人教版八年级上册·中国航天成就）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">新版九年级教材辟谣</div>
+        <div class="fries-comment">💬 网传错误教材系盗版，购书需认准正规渠道。</div>
+        <span class="fries-knowledge">📚 盗版教材侵犯知识产权，消费者权益保护法为维权提供依据（道德与法治·部编版九年级上册·尊重知识产权）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">规上工业企业利润增20.1%</div>
+        <div class="fries-comment">💬 工业利润回暖，经济韧性在数据中显现。</div>
+        <span class="fries-knowledge">📚 规模以上工业企业是观察工业经济的重要指标（地理·人教版八年级上册·中国的工业）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">短池游泳世锦赛将启</div>
+        <div class="fries-comment">💬 水立方再迎国际大赛，体育让城市更有活力。</div>
+        <span class="fries-knowledge">📚 水立方是2008年奥运会游泳场馆，体现奥运遗产利用（体育与健康·人教版七年级全一册·体育赛事与文化）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">土耳其媒体人走访新疆</div>
+        <div class="fries-comment">💬 亲历者讲述真实新疆，谎言不攻自破。</div>
+        <span class="fries-knowledge">📚 新疆是我国面积最大的省级行政区，多民族聚居（地理·人教版八年级下册·西北地区）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">女足世界杯举办地揭晓</div>
+        <div class="fries-comment">💬 女足运动持续升温，性别平等在赛场推进。</div>
+        <span class="fries-knowledge">📚 女足世界杯是国际足联主办的女子足球顶级赛事（体育与健康·人教版七年级全一册·足球运动）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">非遗扎染润童心</div>
+        <div class="fries-comment">💬 非遗进课堂，让传统文化在指尖传承。</div>
+        <span class="fries-knowledge">📚 扎染是国家级非物质文化遗产，属于传统手工技艺（美术·人教版八年级上册·民间美术）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">青年志愿服务大赛举行</div>
+        <div class="fries-comment">💬 青年在志愿服务中成长，奉献让青春更闪光。</div>
+        <span class="fries-knowledge">📚 志愿服务是社会主义核心价值观的实践载体（道德与法治·部编版八年级上册·服务社会）</span>
+      </div>
+      
+    </div>
+    
+
+    
+    
+  </section>
+  
+
+  <!-- ============ 副刊 ============ -->
+  
+  <section class="supplement">
+    <h2>🎭 副刊</h2>
+    <div class="topic">本期话题：航天合作与人类命运共同体</div>
+    
+    <div class="perspective">
+      <div class="role">航天工程师</div>
+      <p>中巴航天员联合飞行是中国空间站国际合作的重要里程碑。从技术角度看，外籍航天员进入中国空间站，需要双方在航天器对接、生命保障、航天员训练等环节深度协同，这本身就是对系统兼容性和安全可靠性的检验。中国空间站作为国家级太空实验室，向世界开放，意味着我们的技术标准和管理体系正在获得国际认可。对中学生而言，这不仅是新闻，更是一个信号：航天不再是少数国家的独角戏，而是全人类共同的事业。未来，你们中的一些人也许会成为参与国际航天合作的一员，现在学好物理、数学和外语，都是为那一天做准备。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">国际关系学者</div>
+      <p>中巴航天合作是“全天候战略合作伙伴关系”在太空领域的延伸。在国际关系视角下，航天合作具有高度的象征意义和战略价值：它传递信任，也塑造预期。中国空间站向巴基斯坦开放，展示了中国作为航天大国的开放姿态，也为全球南方国家参与高科技合作提供了范例。与此同时，我们也要看到，航天合作并非没有竞争背景。一些国家对中国航天发展抱有戒心，技术封锁与政治干扰依然存在。因此，中巴合作的意义不仅在于一次飞行任务，更在于它证明了不同制度、不同发展阶段的国家可以在平等互利基础上开展高水平合作，这对构建人类命运共同体具有示范效应。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">青少年教育专家</div>
+      <p>这条新闻对青少年的教育价值，远不止于“自豪”二字。当学生看到巴基斯坦航天员进入中国空间站，他们应该思考：为什么是中国？为什么是现在？这背后是几代航天人的接续奋斗，是国家长期投入基础教育和科技创新的结果。我们鼓励学生把新闻当作探究的起点，比如去了解航天员选拔标准、空间站科学实验项目、国际合作的法律框架等。更重要的是，要引导学生理解“合作”的含义：合作不是单方面给予，而是优势互补、共同成长。在小组学习、社团活动中，学生也可以实践这种合作精神。航天梦并不遥远，它始于每一堂科学课上的好奇与专注。</p>
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 观点碰撞 ============ -->
+  
+  <section class="debate">
+    <h2>⚔️ 观点碰撞</h2>
+    <div class="debate-topic">本期话题：日本首位休产假女市长领奖金引争议</div>
+    <div class="debate-sides">
+      
+      <div class="side side-a">
+        <span class="side-label">观点 A</span>
+        支持者认为，这位女市长休产假是依法行使女性劳动者的正当权利，领取奖金是对她履职表现的肯定，两者并不矛盾。女性担任公职本就面临更多家庭与事业的平衡难题，社会应当鼓励而非苛责。如果因为休产假就否定其工作成绩，实际上是在惩罚生育，这与鼓励生育、促进性别平等的政策方向背道而驰。允许女市长休产假并正常获得绩效奖励，恰恰体现了制度的人性化和对女性领导力的尊重。
+      </div>
+      
+      
+      <div class="side side-b">
+        <span class="side-label">观点 B</span>
+        反对者认为，市长是地方行政首长，职责具有连续性和不可替代性。休产假期间，市长无法完整履行职务，由他人代理必然影响行政效率与决策连续性。奖金是对完整履职的激励，如果休产假仍全额领取，可能引发公众对公平性的质疑。此外，高额奖金来自公共财政，纳税人有权要求其与实际贡献相匹配。支持女性从政不等于忽视岗位特殊性，更合理的做法是完善代理机制和绩效评估标准，而非简单以“性别平等”之名回避责任问题。
+      </div>
+      
+    </div>
+    
+    <div class="stance">
+      <span class="stance-label">🤔 AI 的立场</span>
+      双方观点各有成立的前提。支持方成立的前提是：奖金性质属于法定福利或基于年度整体评价，且代理机制健全、工作交接顺畅，休产假未实质影响市政运行。反对方成立的前提是：奖金具有明确的绩效对价性质，且市长岗位确实无法替代，代理期间出现明显履职缺口。真正值得讨论的不是“该不该休产假”，而是公共部门如何设计更精细的绩效评价与代理制度，既保障女性官员的生育权利，又确保公共责任不落空。脱离制度细节争论“对错”，容易陷入情绪化对立。
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 本周思考题 ============ -->
+  
+  <section class="discussion">
+    <h2>💡 本周思考题</h2>
+    <div class="question">中国空间站首次迎来外籍航天员，有人认为这是中国航天实力的展示，也有人认为这是国际合作的新起点。你如何看待“自主创新”与“开放合作”之间的关系？</div>
+    
+    <div class="hints">
+      <div class="hints-title">🧭 思路提示</div>
+      <ul><li>回顾中国航天从独立自主到国际合作的历程，思考自主创新在其中的作用。</li><li>结合中巴航天合作的具体内容，分析合作双方各自的需求与贡献。</li><li>联系其他领域（如高铁、5G）的自主创新与国际合作案例，寻找共性规律。</li></ul>
+    </div>
+    
+    
+    <div class="writing-tips">
+      <div class="hints-title">✍️ 写作建议</div>
+      <p>写作时可以先亮明观点，再用具体事实支撑。比如，用中国空间站独立建造的事实说明自主创新的基础性，用中巴航天员联合飞行说明开放合作的增量价值。避免把两者对立起来，试着论证它们如何相互促进。可以引用新闻中的细节，如巴基斯坦各界的热议，增强说服力。结尾不妨回到中学生自身：今天的学习如何为将来参与国际合作打基础。注意逻辑清晰，层次分明，不要堆砌口号。</p>
+    </div>
+    
+  </section>
+  
+
+  <footer>
+    <div><span class="brand">大少年新闻周报</span> · 每周六更新</div>
+    <div>由 DeepSeek 生成分析 · 数据来自新华网、人民网等公开新闻源</div>
+    <div>本报告仅供学习参考</div>
+  </footer>
+</div>
+</body>
+</html>
