@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大少年新闻周报 · 2026-12-05</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #1a1a1a; line-height: 1.75;
+    padding: 16px; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* ===== 封面 ===== */
+  .cover {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffb347 100%);
+    color: #fff; padding: 44px 34px; border-radius: 20px;
+    margin-bottom: 26px; box-shadow: 0 12px 32px rgba(255,107,53,0.22);
+    position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -80px; right: 60px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cover-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 5px 14px; border-radius: 20px; font-size: 13px;
+    margin-bottom: 16px; backdrop-filter: blur(4px);
+  }
+  .cover h1 { font-size: 32px; margin-bottom: 18px; letter-spacing: 1px; }
+  .cover .headline {
+    font-size: 19px; line-height: 1.6; font-weight: 500;
+    padding: 16px 20px; background: rgba(255,255,255,0.16);
+    border-radius: 12px; margin-bottom: 20px; backdrop-filter: blur(4px);
+  }
+  .cover .keywords { margin-bottom: 22px; }
+  .cover .keyword {
+    display: inline-block; background: rgba(255,255,255,0.28);
+    padding: 4px 12px; border-radius: 14px; font-size: 13px;
+    margin: 0 8px 8px 0;
+  }
+  .cover .points { list-style: none; }
+  .cover .points li {
+    padding: 8px 0 8px 24px; position: relative; font-size: 15px;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+  }
+  .cover .points li:last-child { border-bottom: none; }
+  .cover .points li::before {
+    content: "▸"; position: absolute; left: 0; opacity: 0.85;
+  }
+
+  /* ===== 栏目 ===== */
+  .category {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px solid #f5f5f5;
+  }
+  .category-title .icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: linear-gradient(135deg, #ff6b35, #f7931e);
+    box-shadow: 0 4px 12px rgba(255,107,53,0.25);
+  }
+  .category-title h2 { font-size: 22px; color: #ff6b35; font-weight: 700; }
+
+  .overview {
+    background: linear-gradient(135deg, #fff8f3 0%, #fff3ec 100%);
+    padding: 20px 22px; border-radius: 14px; margin-bottom: 26px;
+    font-size: 15px; color: #444; line-height: 1.8;
+    border-left: 4px solid #ffb347;
+  }
+
+  /* ===== 重点新闻 ===== */
+  .highlight {
+    padding-top: 24px; margin-top: 24px; border-top: 1px dashed #ebeef2;
+  }
+  .highlight:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+  .highlight h3 {
+    font-size: 18px; margin-bottom: 10px; line-height: 1.5; color: #222;
+  }
+  .highlight .meta {
+    font-size: 13px; color: #999; margin-bottom: 18px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .highlight .meta .source-tag {
+    background: #f5f5f5; color: #666; padding: 2px 10px;
+    border-radius: 10px; font-size: 12px;
+  }
+  .highlight .meta a { color: #ff6b35; text-decoration: none; font-weight: 500; }
+  .highlight .meta a:hover { text-decoration: underline; }
+
+  .dimension {
+    margin-bottom: 12px; padding: 14px 18px;
+    background: #fafbfc; border-radius: 12px;
+    border-left: 4px solid #ddd; transition: background 0.2s;
+  }
+  .dimension:hover { background: #f5f7fa; }
+  .dimension .label {
+    font-weight: 600; font-size: 13px; margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .dimension p { font-size: 14px; color: #333; line-height: 1.8; }
+  .dimension.knowledge { border-left-color: #4a90e2; }
+  .dimension.knowledge .label { color: #4a90e2; }
+  .dimension.history { border-left-color: #8e6e53; }
+  .dimension.history .label { color: #8e6e53; }
+  .dimension.global { border-left-color: #16a085; }
+  .dimension.global .label { color: #16a085; }
+  .dimension.thinking { border-left-color: #9b59b6; }
+  .dimension.thinking .label { color: #9b59b6; }
+  .dimension.subject { border-left-color: #27ae60; }
+  .dimension.subject .label { color: #27ae60; }
+  .dimension.writing { border-left-color: #e67e22; }
+  .dimension.writing .label { color: #e67e22; }
+
+  /* ===== 时事薯条 ===== */
+  .fries-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  .fries-card {
+    background: #fffdf5; border-radius: 12px; padding: 14px 18px;
+    border-left: 4px solid #f5b041;
+  }
+  .fries-card .fries-title {
+    font-size: 15px; font-weight: 600; color: #333; margin-bottom: 6px;
+  }
+  .fries-card .fries-comment {
+    font-size: 13px; color: #666; margin-bottom: 6px;
+  }
+  .fries-card .fries-knowledge {
+    font-size: 12px; color: #d68910;
+    background: #fff8e6; padding: 4px 10px; border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* ===== 副刊 ===== */
+  .supplement {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff; border-radius: 20px; padding: 36px 32px;
+    margin-bottom: 24px; box-shadow: 0 8px 24px rgba(44,62,80,0.2);
+  }
+  .supplement h2 {
+    font-size: 24px; margin-bottom: 10px; display: flex;
+    align-items: center; gap: 10px; color: #fff;
+  }
+  .supplement .topic {
+    font-size: 15px; opacity: 0.85; margin-bottom: 26px;
+    padding-left: 34px;
+  }
+  .perspective {
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 14px;
+    border-left: 3px solid #ffb347;
+    backdrop-filter: blur(4px);
+  }
+  .perspective:last-child { margin-bottom: 0; }
+  .perspective .role {
+    font-size: 13px; font-weight: 600; color: #ffb347;
+    margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .perspective p { font-size: 14px; line-height: 1.85; color: #eaeaea; }
+
+  /* ===== 观点碰撞 ===== */
+  .debate {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .debate h2 {
+    font-size: 22px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; color: #c0392b;
+  }
+  .debate .debate-topic {
+    font-size: 16px; color: #555; margin-bottom: 24px;
+    padding-left: 34px;
+  }
+  .debate-sides {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .debate-sides { grid-template-columns: 1fr; }
+  }
+  .side {
+    padding: 18px 20px; border-radius: 14px; font-size: 14px; line-height: 1.8;
+  }
+  .side-a {
+    background: #eaf4fd; border-left: 4px solid #3498db; color: #2c3e50;
+  }
+  .side-b {
+    background: #fdeaea; border-left: 4px solid #e74c3c; color: #2c3e50;
+  }
+  .side .side-label {
+    font-weight: 700; font-size: 13px; margin-bottom: 8px; display: block;
+  }
+  .side-a .side-label { color: #3498db; }
+  .side-b .side-label { color: #e74c3c; }
+  .stance {
+    background: #f8f9fa; padding: 18px 20px; border-radius: 14px;
+    border-left: 4px solid #95a5a6; font-size: 14px; line-height: 1.8;
+    color: #444;
+  }
+  .stance .stance-label {
+    font-weight: 700; font-size: 13px; color: #7f8c8d;
+    margin-bottom: 8px; display: block;
+  }
+
+  /* ===== 思考题 ===== */
+  .discussion {
+    background: linear-gradient(135deg, #fffbea 0%, #fff5d6 100%);
+    border-radius: 20px; padding: 34px 32px; margin-bottom: 24px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+    border: 1px solid #ffe4a8;
+  }
+  .discussion h2 {
+    font-size: 22px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px; color: #d68910;
+  }
+  .discussion .question {
+    font-size: 17px; font-weight: 600; color: #333;
+    padding: 18px 20px; background: #fff; border-radius: 12px;
+    margin-bottom: 20px; line-height: 1.7;
+    border-left: 4px solid #f5b041;
+  }
+  .hints-title {
+    font-size: 14px; font-weight: 600; color: #d68910;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hints ul { list-style: none; margin-bottom: 20px; }
+  .hints li {
+    padding: 8px 0 8px 22px; position: relative;
+    font-size: 14px; color: #555;
+  }
+  .hints li::before {
+    content: "○"; position: absolute; left: 0; color: #f5b041;
+    font-weight: bold;
+  }
+  .writing-tips {
+    background: #fff; border-radius: 12px; padding: 16px 20px;
+  }
+  .writing-tips p { font-size: 14px; color: #555; line-height: 1.8; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center; color: #999; font-size: 13px;
+    padding: 32px 0 12px; line-height: 1.8;
+  }
+  footer .brand { color: #ff6b35; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ 封面导读 ============ -->
+  
+  <header class="cover">
+    <div class="cover-badge">📅 2026-12-05 · 每周六更新</div>
+    <h1>📰 大少年新闻周报</h1>
+    <div class="headline">非遗大会首次来华，基础教育新政出台</div>
+    
+    <div class="keywords">
+      <span class="keyword"># 非遗保护</span><span class="keyword"># 基础教育</span><span class="keyword"># 航天合作</span><span class="keyword"># 宪法精神</span><span class="keyword"># 冰雪经济</span>
+    </div>
+    
+    
+    <ul class="points">
+      <li>联合国教科文组织非遗大会首次在中国举办</li><li>中办国办印发基础教育高质量发展意见</li><li>神舟二十三号返回，首次中外航天员联合飞行</li><li>第十三个国家宪法日，弘扬宪法精神</li><li>短池游泳世锦赛中国队斩获二金二铜</li>
+    </ul>
+    
+  </header>
+  
+
+  <!-- ============ 各栏目 ============ -->
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔥</div>
+      <h2>头条</h2>
+    </div>
+
+    <div class="overview">本周头条聚焦国家外交与文化大事。习近平主席致信联合国教科文组织第21届非遗大会，强调非物质文化遗产是文明绵延赓续的重要见证；大会首次在中国举办，彰显中国对非遗保护的担当。习近平主席同朝鲜劳动党总书记金正恩会谈并茶叙，延续中朝传统友谊。纪念朱德同志诞辰140周年座谈会上，习近平发表重要讲话，缅怀革命先辈。此外，习近平接见新闻工作者代表，勉励讲好中国故事。这些新闻帮助同学们理解中国在国际舞台上的文化自信与外交布局。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>习近平：非物质文化遗产是文明绵延赓续的重要见证</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261203_20069155.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>非物质文化遗产（简称“非遗”）是指各族人民世代相传并视为其文化遗产组成部分的各种传统文化表现形式，如口头传统、表演艺术、社会实践、仪式、节庆活动、有关自然界和宇宙的知识和实践、传统手工艺等。中国于2004年加入联合国教科文组织《保护非物质文化遗产公约》，目前有43个项目列入联合国教科文组织非遗名录，居世界第一。非遗不仅是文化多样性的体现，也是人类创造力的源泉。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国现代非遗保护始于20世纪50年代对民间文学的调查，2001年昆曲入选联合国教科文组织首批“人类口头和非物质遗产代表作”标志着中国非遗保护与国际接轨。2011年《中华人民共和国非物质文化遗产法》颁布实施，确立了非遗保护的法律地位。近年来，“二十四节气”“太极拳”等相继申遗成功，非遗保护从“抢救性保护”走向“活态传承”。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>法国通过“文化遗产日”推动公众参与，日本以“人间国宝”制度保护传统技艺传承人，韩国将非遗与旅游产业结合。中国则强调“见人见物见生活”，通过非遗工坊、非遗进校园等方式融入现代生活。中国非遗保护规模大、体系全，但在传承人老龄化和市场化转化方面仍面临挑战。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>非遗保护中“原真性”与“创新性”如何平衡？一方面，过度商业化可能使非遗失去文化内核；另一方面，固守传统又可能使其脱离当代生活。你认为非遗应该“博物馆式”保存还是“活态化”传承？作为中学生，我们可以通过哪些方式参与非遗保护？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版八年级上册第四单元·维护国家利益（文化安全与民族文化）；人教版历史七年级上册第一单元·史前时期：中国境内早期人类与文明的起源（中华文明多元一体）；人教版道德与法治九年级上册第五课·守望精神家园（中华文化传承）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：守护文化根脉，传承文明薪火。开头示例：当昆曲的水磨腔在巴黎的舞台上响起，当太极拳的招式在纽约的公园里舒展，非物质文化遗产正以它独有的方式讲述着中国故事。它们不是博物馆里冰冷的展品，而是流淌在我们血脉中的文化基因。正如习近平主席所说，非遗是文明绵延赓续的重要见证。作为新时代的少年，我们该如何接过这根接力棒？</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>中共中央举行纪念朱德同志诞辰140周年座谈会 习近平发表重要讲话</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261202_20068855.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>朱德（1886-1976）是中国人民解放军的主要缔造者之一，被誉为“红军之父”。他早年参加辛亥革命，后赴德国留学并加入中国共产党，1927年参与领导南昌起义，1928年率部上井冈山与毛泽东会师。抗日战争时期任八路军总司令，解放战争时期任中国人民解放军总司令。1955年被授予元帅军衔，位列十大元帅之首。纪念朱德诞辰140周年座谈会是党和国家最高规格的纪念活动之一。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>朱德的一生贯穿了中国从旧民主主义革命到社会主义建设的历程。他出身佃农家庭，却立志救国，从云南讲武堂到南昌起义，从井冈山到太行山，从解放战争到新中国建设，他始终以“革命到底”的信念践行初心。毛泽东称赞他“度量大如海，意志坚如钢”。纪念朱德，也是回顾人民军队从无到有、从弱到强的历史。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>各国对开国元勋的纪念方式不同：美国有华盛顿诞辰纪念日，法国有先贤祠安葬国家伟人，俄罗斯保留列宁墓并纪念卫国战争将领。中国通过座谈会、纪念币、影视作品等形式传承红色记忆。与西方更侧重个人英雄叙事不同，中国的纪念活动更强调集体奋斗和革命精神对当代的激励。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>我们纪念历史人物，究竟在纪念什么？是他们的功绩，还是他们身上的精神？在和平年代，朱德“革命到底”的信念对我们有何启示？有人认为英雄已远，精神过时；也有人认为每个时代都需要自己的英雄。你如何看待“英雄”在当代的定义？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版历史八年级上册第五单元·从国共合作到国共对立（南昌起义、井冈山会师）；人教版历史八年级上册第六单元·中华民族的抗日战争（八路军）；人教版道德与法治八年级上册第四单元·维护国家利益（国家安全与国防）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：信仰的力量。开头示例：140年前，四川仪陇一个佃农家庭里，一个男孩呱呱坠地。谁也不会想到，这个名叫朱德的男孩，日后会成为“红军之父”。从云南讲武堂到井冈山，从太行山到北京城，他的一生就是一部中国革命的缩影。是什么支撑他走过万水千山？是信仰。今天，我们纪念他，更是为了寻找自己心中的那份坚定。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🇨🇳</div>
+      <h2>中国</h2>
+    </div>
+
+    <div class="overview">本周中国栏目呈现法治建设与民生保障两条主线。第十三个国家宪法日之际，多篇报道弘扬宪法精神，强调加强宪法实施和监督，普及法律知识。同时，日军侵华再添新证，提醒我们铭记历史。民生方面，报道关注困难群众兜底保障和医疗资金使用效率，体现“让每一分钱都花在治病救人上”的为民初心。海南雨林保护则展示卫星、无人机与护林员协同的生态守护模式。这些新闻让同学们看到国家治理的细节与温度。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>今年新增290件（套） 日军侵华再添新证</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261205_20069316.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>侵华日军南京大屠杀遇难同胞纪念馆每年都会征集文物史料，2026年新增290件（套），包括日军作战地图、士兵日记、战时照片、慰安妇制度相关文件等。这些史料从不同角度证实了日军侵华暴行。纪念馆现有藏品超过19万件（套），是国际上收藏南京大屠杀史料最丰富的机构之一。史料的征集、鉴定和研究是历史记忆传承的基础工作。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>1937年12月13日，日军攻陷南京，进行了长达6周的大规模屠杀、强奸、纵火和抢劫，遇难同胞超过30万人。战后，远东国际军事法庭和南京审判战犯军事法庭对相关战犯进行了审判。1985年纪念馆建成开放，2014年12月13日被设立为南京大屠杀死难者国家公祭日。多年来，海内外人士不断捐赠史料，让历史真相更加清晰。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>德国对纳粹罪行进行系统反思，建立大屠杀纪念馆并立法禁止否认大屠杀；日本国内右翼势力长期试图淡化侵略历史，但部分日本学者和民间人士也在收集证言。中国通过国家公祭、史料征集、国际展览等方式维护历史真相。与德国相比，日本在历史反省上仍不彻底，这也是东亚历史和解的障碍之一。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>史料是历史的证据，但为什么有人仍试图否认历史？面对日本右翼的否认，我们除了愤怒，还能做什么？记住历史是为了什么——是延续仇恨，还是防止悲剧重演？作为年轻一代，我们如何用理性和事实捍卫历史真相？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版历史八年级上册第六单元·中华民族的抗日战争（南京大屠杀）；人教版道德与法治九年级上册第四课·建设法治中国（国家公祭日与法治保障）；人教版历史九年级下册第四单元·经济大危机和第二次世界大战（二战暴行与审判）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：以史为鉴，面向未来。开头示例：290件（套）新征集的史料，静静地躺在纪念馆的展柜里。它们不会说话，却比任何语言都更有力量——一张泛黄的地图、一本士兵的日记，都是历史的铁证。有人试图抹去记忆，但真相不会消失。我们铭记历史，不是为了延续仇恨，而是为了让和平的种子在真相的土壤里生根发芽。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>弘扬宪法精神，建设更高水平法治中国——写在第十三个国家宪法日</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261205_20069320.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>国家宪法日设立于2014年，每年12月4日举行。宪法是国家的根本法，具有最高法律效力。现行宪法是1982年宪法，历经五次修正。2026年12月4日是第十三个国家宪法日，主题是“弘扬宪法精神，建设更高水平法治中国”。宪法规定了公民的基本权利和义务，如受教育权、劳动权、人身自由等。中学生也应了解宪法，因为宪法与每个人的生活息息相关。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>1954年，新中国第一部宪法诞生，确立了人民代表大会制度。1982年宪法是现行宪法，此后在1988年、1993年、1999年、2004年、2018年进行了五次修正。2014年设立国家宪法日，2018年宪法宣誓制度写入宪法。从“法制”到“法治”，从“依法治国”到“依宪治国”，中国法治建设不断深化。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国有宪法日（9月17日），法国有宪法委员会，德国有联邦宪法法院。各国宪法保障的核心价值相似，但实施机制不同。中国强调“依宪治国、依宪执政”，通过宪法宣誓、合宪性审查等制度落实宪法。与西方三权分立体制不同，中国实行人民代表大会制度，宪法实施路径具有自身特色。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>宪法看似“高高在上”，其实与我们的生活紧密相连：受教育权、人格尊严、通信自由……你感受到宪法的作用了吗？为什么说“宪法的生命在于实施”？作为未成年人，我们如何用宪法保护自己？当权利受到侵犯时，你会想到宪法吗？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版道德与法治八年级下册第一单元·坚持宪法至上（宪法的地位与实施）；人教版道德与法治九年级上册第四课·建设法治中国（法治国家与宪法日）；人教版历史八年级下册第三单元·中国特色社会主义道路（民主法治建设）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：宪法就在我身边。开头示例：12月4日，国家宪法日。也许你觉得宪法离我们很远，但其实它就在我们身边：每天走进校园，是宪法保障了我们的受教育权；在网络上自由表达，是宪法保护了我们的言论自由。宪法不是冰冷的条文，而是守护我们生活的温暖力量。学习宪法，就是学会用法律保护自己，也尊重他人的权利。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌍</div>
+      <h2>世界</h2>
+    </div>
+
+    <div class="overview">本周世界栏目既有国际会议也有热点回应。联合国《残疾人权利公约》通过20周年纪念大会在北京举行，中国积极推动残疾人权益保障。外交部就美众议院拟禁止中国车、日方侵权挑衅等作出回应，表明维护国家利益的坚定立场。伊朗总统强调对话前提是美方遵守法律框架，折射国际关系中的规则博弈。此外，CR450动车组完成设计定型，展示中国高端制造实力。中国运动促进健康中心建设获国际奥委会专家肯定，体现体育国际合作。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>国际领先！CR450动车组完成设计定型</h3>
+      <div class="meta">
+        <span class="source-tag">中国青年网</span>
+        <a href="http://news.youth.cn/gn/202612/t20261205_16999687.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>CR450动车组是中国新一代高速列车，设计时速400公里，试验时速可达450公里。它采用轻量化车体、永磁牵引电机、主动降噪等新技术，在速度、能耗、舒适性、智能化方面均达到国际领先水平。CR450的“CR”代表中国铁路，“450”代表试验速度等级。设计定型意味着列车可以进入量产和线路试验阶段。高铁是中国高端装备制造的“金名片”。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国高铁从2004年引进消化吸收再创新起步，2008年京津城际开通，2017年“复兴号”实现350公里时速运营，2021年CR400系列全面投用。从“和谐号”到“复兴号”，从追赶到领跑，中国高铁用不到20年时间走过了发达国家半个世纪的历程。CR450的研制始于2021年，是中国高铁持续创新的最新成果。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>日本新干线1964年开通，最高时速320公里；法国TGV试验时速曾达574公里，但运营时速约320公里；德国ICE运营时速约300公里。中国高铁运营里程超4.5万公里，占全球三分之二以上。在运营速度、网络规模、建设成本等方面，中国高铁具有明显优势，但在部分核心零部件和国际化运营经验上仍有提升空间。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>高铁速度越来越快，但“快”就是唯一目标吗？安全、经济、环保如何平衡？中国高铁从引进到自主创新，说明了什么？为什么中国能建成世界最大的高铁网络？在技术突破的背后，是制度优势、市场规模还是工程师红利？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版物理八年级下册第八章·运动和力（速度与加速度）；人教版地理八年级上册第四章·中国的经济发展（交通运输业）；人教版道德与法治九年级上册第一课·踏上强国之路（创新驱动发展）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：中国速度背后的创新密码。开头示例：450公里每小时——当CR450动车组在试验线上飞驰，窗外风景化作流动的线条。从“和谐号”到“复兴号”，再到CR450，中国高铁不断刷新速度纪录。但速度的背后，是无数工程师日夜攻关的汗水，是永磁牵引、轻量化材料等一项项自主创新。中国速度，不仅是列车的速度，更是一个国家创新驱动的加速度。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>联合国《残疾人权利公约》通过20周年纪念大会在北京举行</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261204_2111549848.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>《残疾人权利公约》是联合国第一部全面保护残疾人权利的国际公约，2006年12月13日通过，2008年5月3日生效。中国是最早签署和批准该公约的国家之一。公约确立了“尊重固有尊严”“不歧视”“无障碍”等原则。20周年纪念大会在北京举行，体现了中国在残疾人事业上的国际参与。目前全球有超过10亿残疾人，约占世界人口的15%。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>20世纪下半叶，残疾人权利运动在全球兴起。1981年被联合国定为“国际残疾人年”，1982年通过《关于残疾人的世界行动纲领》。2006年公约通过是残疾人权利保护的里程碑。中国残疾人事业从1988年中国残联成立起步，逐步建立法律体系、社会保障和服务体系。2008年北京残奥会推动了中国无障碍环境的改善。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国有《美国残疾人法》（ADA），欧盟有《欧洲无障碍法》，日本有《障害者基本法》。各国保障模式不同：美国侧重反歧视和司法救济，北欧侧重福利国家模式，中国侧重政府主导、社会参与。中国残疾人脱贫成就显著，但在无障碍环境、融合教育等方面仍可借鉴国际经验。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>残疾人需要的是“特殊照顾”还是“平等权利”？无障碍设施是为残疾人专设的，还是为所有人设计的？为什么说“无障碍”不仅是设施，更是观念？你身边有哪些无障碍设施？它们真的“无障碍”吗？作为学生，我们能为身边的残疾人朋友做些什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版道德与法治八年级上册第二单元·遵守社会规则（尊重他人、平等对待）；人教版道德与法治九年级上册第三课·追求民主价值（人权保障）；人教版生物八年级下册第八单元·健康地生活（关注健康与关爱他人）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：让世界“无障碍”。开头示例：一个坡道，让轮椅上的老人能自己走进公园；一段盲道，让视障者能独自去超市；一句耐心的等待，让自闭症孩子不再害怕人群。无障碍不是残疾人的“专属品”，而是文明社会的“标配”。联合国《残疾人权利公约》通过20周年，提醒我们：每一个生命都值得被尊重，每一个障碍都值得被消除。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔬</div>
+      <h2>科学</h2>
+    </div>
+
+    <div class="overview">本周科学栏目亮点纷呈。神舟二十三号载人飞船返回舱成功着陆，首次中外航天员联合飞行顺利完成，“太空握手”彰显大国胸怀与担当。第十六届中国国际航空航天博览会组织多型参展飞机适应性飞行，展示航空科技新成果。天宫寄回“奋斗、幸福、友谊”礼包，航天合作结出新成果。同时，报道关注“超大规模创新试验场”的新机遇、以科技创新铸就先进制造业，以及中国为全球生态环境治理树立典范。这些内容帮助同学们理解创新驱动发展的现实路径。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>天宫寄回“奋斗、幸福、友谊”礼包 航天合作结出新成果</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261202_20068912.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中国空间站“天宫”于2022年建成，由天和核心舱、问天实验舱、梦天实验舱组成，可容纳3名航天员长期驻留。中国空间站向联合国所有会员国开放，已有多个国家的科学实验项目入选。此次“礼包”可能指航天员在轨开展的科普教育、科学实验或国际合作成果。空间站不仅是科研平台，也是国际合作的桥梁。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国载人航天工程1992年立项，2003年杨利伟乘神舟五号首次飞天，2011年天宫一号发射，2021年天和核心舱升空，2022年空间站全面建成。从无人到有人，从短期到长期，从独立建造到开放合作，中国航天用30年走过了从追赶到并跑的过程。中国空间站是继国际空间站之后人类第二个在轨空间实验室。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>国际空间站由美俄欧日加等16国合作建造，运行20多年，计划2030年退役。中国空间站以“和平利用、平等互利”为原则，向发展中国家开放。美国主导的国际空间站曾将中国排除在外，而中国空间站选择开放合作，体现了不同的航天理念。未来，中国空间站可能成为唯一在轨运行的空间站。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>航天合作为什么重要？太空探索耗资巨大，单个国家难以独立完成，合作可以分摊成本、共享成果。但合作也面临技术保密、政治互信等挑战。中国空间站开放给世界，是“大国担当”还是“战略布局”？科学无国界，但技术有国界，你如何看待这种矛盾？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版物理八年级上册第一章·机械运动（参照物与宇宙）；人教版地理七年级上册第一章·地球和地图（地球与宇宙）；人教版道德与法治九年级上册第一课·踏上强国之路（科技创新）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：仰望星空，合作共赢。开头示例：400公里外的太空，中国空间站缓缓掠过地球。航天员们不仅在做实验，还在给地面的孩子们上课。从“天宫课堂”到国际合作实验，中国空间站像一个“太空驿站”，向世界敞开大门。浩瀚宇宙面前，人类是一个整体。中国航天用行动证明：探索太空，不是独行，而是同行。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>第十六届中国国际航空航天博览会组织多型参展飞机进行适应性飞行</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261205_20069311.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中国国际航空航天博览会（珠海航展）每两年举办一次，是中国规模最大的航空航天展览。第十六届航展上，多型飞机进行适应性飞行，包括歼-20、运-20、C919等。适应性飞行是为正式表演或展示做准备的试飞。航展不仅是展示平台，也是国际交流与贸易合作的窗口。珠海航展已跻身世界五大航展之列。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>珠海航展创办于1996年，首届展出飞机仅几十架。经过20多年发展，2016年歼-20首次公开亮相，2021年歼-16D、无侦-7等新型装备展出。从“看别人”到“被关注”，珠海航展见证了中国航空航天工业的跨越式发展。中国航空工业从仿制起步，如今已能自主研制五代机、大型运输机、干线客机。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>世界五大航展包括巴黎航展、范堡罗航展、莫斯科航展、新加坡航展和珠海航展。巴黎航展历史最悠久（1909年创办），以民用航空为主；珠海航展以军事航空和航天为特色。中国航展在规模上已接近国际一流，但在国际化程度、民用航空市场份额上仍有差距。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>航展上炫酷的飞行表演，背后是国家航空工业的实力。为什么各国都重视航展？它不仅是“秀肌肉”，更是技术交流、商业订单和国民教育的平台。看到歼-20呼啸而过，你会感到自豪吗？这种自豪感与理性认知如何平衡？航空工业的发展对普通人的生活有什么影响？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版物理八年级下册第十章·浮力（飞机升力原理）；人教版物理九年级第二十章·电与磁（航空电子）；人教版历史八年级下册第四单元·民族团结与祖国统一（国防建设）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：蓝天上的中国力量。开头示例：珠海金湾机场，歼-20呼啸着直冲云霄，在天空中划出一道优美的弧线。地面上，观众仰头惊叹。这不是电影特效，而是中国航展的真实场景。从1996年第一届航展的寥寥数架飞机，到如今多型先进战机同台竞技，珠海航展见证了中国航空工业的腾飞。每一架飞机的背后，都是无数航空人“航空报国”的梦想。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🎨</div>
+      <h2>文化</h2>
+    </div>
+
+    <div class="overview">本周文化栏目几乎被“非遗”点亮。联合国教科文组织非遗大会首次在中国举办，习近平主席致贺信，强调系统性保护与代代守护。多篇报道讲述总书记关心非遗保护传承的故事，展示非遗融入烟火日常、焕发时代光彩的生动实践。从新疆艾德莱斯绸到奶皮子咖啡，非遗正以新潮方式走进年轻人生活。此外，河北秦皇岛留学生沉浸式体验海洋中医药文化，全国大中小学生艺术展演合唱专场举办，展现文化传承的校园力量。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>联合国教科文组织非遗大会首次在中国举办</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261201_20068405.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>联合国教科文组织保护非物质文化遗产政府间委员会会议（简称“非遗大会”）每年举行一次，2026年首次在中国举办。会议审议新申报的非遗项目、讨论保护政策。中国有43个项目列入联合国教科文组织非遗名录，居世界第一。此次大会在中国举办，体现了国际社会对中国非遗保护工作的认可，也为中国展示文化多样性提供了舞台。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>联合国教科文组织2003年通过《保护非物质文化遗产公约》，2006年生效。中国2004年加入公约，2005年建立国家级非遗名录制度。从昆曲、古琴艺术到二十四节气、太极拳，中国非遗申报走过20年。2011年《非物质文化遗产法》实施，非遗保护从“申遗”转向“传承”。此次大会在中国举办，是20年努力的成果。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>日本1950年颁布《文化财保护法》，首创“无形文化财”概念；韩国将非遗与旅游结合，推动“韩流”文化输出；法国通过“文化遗产日”增强公众参与。中国非遗保护规模大、体系全，但在传承人培养、市场化转化方面仍需探索。各国经验表明，非遗保护需要政府、社会、市场共同发力。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>非遗大会在中国举办，是荣誉还是责任？申遗成功不是终点，而是保护的起点。为什么有些非遗项目“申遗热、保护冷”？作为消费者，我们购买非遗产品时，是在保护文化还是在消费文化？如何避免非遗被“过度商业化”？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版道德与法治九年级上册第五课·守望精神家园（中华文化传承）；人教版历史七年级上册第一单元·史前时期（中华文明起源）；人教版地理八年级上册第四章·中国的经济发展（文化产业）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：让非遗“活”在当下。开头示例：当联合国教科文组织的旗帜在北京会场升起，世界目光聚焦中国非遗。从昆曲的婉转水磨腔到太极拳的行云流水，从二十四节气的农耕智慧到皮影戏的光影艺术，中国非遗正以鲜活的姿态走向世界。但申遗成功只是开始，真正的保护是让非遗融入日常生活，让年轻人愿意学、愿意传。非遗不是过去的遗产，而是未来的财富。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>艾德莱斯绸、非遗乐声、奶皮子咖啡！新疆星巴扎有点东西！</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261202_20068971.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>艾德莱斯绸是新疆传统丝绸，采用扎经染色工艺，图案独特，被誉为“新疆的活化石”。非遗乐声指新疆维吾尔木卡姆艺术，2005年被列入联合国教科文组织非遗名录。奶皮子咖啡是传统奶制品与现代咖啡的结合，体现了非遗的创新转化。“星巴扎”是新疆一个融合非遗展示、文创体验、特色餐饮的市集品牌，旨在让非遗走进现代生活。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>新疆是古丝绸之路要道，多民族文化交融。艾德莱斯绸有千年历史，木卡姆艺术集歌、舞、乐于一体。过去，这些非遗多在乡村传承，面临后继乏人的困境。近年来，新疆通过“非遗+旅游”“非遗+文创”等方式，让传统技艺焕发新生。星巴扎就是这一探索的缩影。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>土耳其的“托普卡帕宫”将传统手工艺与旅游结合，摩洛哥的“麦地那”老城保留传统市集。各国都在探索非遗的现代转化。中国新疆的做法具有代表性：政府引导、市场运作、社会参与。与单纯“博物馆式”保护相比，这种“生产性保护”更可持续，但也需警惕过度商业化。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>奶皮子咖啡是创新还是噱头？非遗创新转化的边界在哪里？当传统艾德莱斯绸变成时尚手包，木卡姆音乐混搭电子乐，这是传承还是解构？年轻人喜欢这样的“非遗”吗？你会为这样的非遗产品买单吗？为什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版地理八年级下册第五章·中国的地理差异（新疆区域特征）；人教版道德与法治九年级上册第五课·守望精神家园（文化创新）；人教版历史七年级下册第三单元·明清时期（丝绸之路与民族交融）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：当非遗遇见现代生活。开头示例：在新疆的“星巴扎”，一杯奶皮子咖啡散发着诱人的香气，旁边是色彩斑斓的艾德莱斯绸手包，远处传来木卡姆的悠扬乐声。这不是穿越，而是非遗与现代生活的美妙相遇。非遗不是尘封的过去，它可以很潮、很酷、很美味。当年轻人端起奶皮子咖啡，他们也在品味着千年的文化传承。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">📖</div>
+      <h2>教育</h2>
+    </div>
+
+    <div class="overview">本周教育栏目迎来重磅政策。中办、国办印发《关于深入推进基础教育高质量发展的意见》，提出17项重点任务，涉及探索延长义务教育年限、提高体育等课程比重等社会关注话题。各地积极回应：贵州校园足球快乐成长、黔东南校园运动会乐翻天、体育天天练活力满校园，展现“健康第一”的教育理念。内蒙古、河北、山西、天津、北京等地纷纷亮出基础教育实践答卷。这些新闻与同学们的学习生活直接相关，值得细细研读。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>重磅！中办、国办印发《关于深入推进基础教育高质量发展的意见》</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261203_20069080.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>这份意见是未来十年基础教育改革的“路线图”，核心是“扩优提质”。它提出探索延长义务教育年限、提高体育等课程比重、推进优质均衡发展等。这意味着国家正从“有学上”转向“上好学”，更关注每个学生的身心健康和全面发展。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>延长义务教育年限，钱从哪里来？师资够不够？会不会加剧地方财政压力？提高体育比重，会不会变成新的应试？政策初衷很好，但落地时如何避免“一刀切”？你可以想想：如果体育变成考试科目，你还会真心喜欢运动吗？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（部编版）九年级上册第四单元·和谐与梦想；体育与健康（人教版）七年级全一册·体育与健康基础知识</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：当“延长义务教育”从传闻变成文件里的白纸黑字，我们这代人可能成为见证历史的一届。但政策落地，不只是多上几年学那么简单——它关乎钱、关乎老师、更关乎我们到底需要什么样的教育。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>体育天天练 活力满校园</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261205_2111550352.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“体育天天练”是落实“每天校园体育活动一小时”的缩影。它不只是跑圈做操，而是通过大课间、体育社团、班级联赛等形式，让运动成为日常。研究表明，规律运动能提升专注力和记忆力，对学习成绩有正向作用。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>体育天天练，时间从哪来？会不会挤占主科课时？如果学校场地有限、师资不足，如何保证质量？更重要的是，当体育被赋予“提高成绩”的期待，我们是否忽略了运动本身的快乐？真正的体育育人，是让每个孩子找到适合自己的运动方式。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>体育与健康（人教版）八年级全一册·体能发展；生物学（人教版）七年级下册第四单元·人体的呼吸与循环</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：每天上午第二节课后，操场上准时响起跑步音乐。有人抱怨，有人偷懒，但也有人跑着跑着，发现自己不再一上楼就喘了。体育天天练，练的到底是身体，还是意志？</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">⚽</div>
+      <h2>体育</h2>
+    </div>
+
+    <div class="overview">本周体育栏目兼顾竞技赛场与全民健身。短池游泳世锦赛第三日，中国队斩获二金二铜；国乒混团世界杯豪取八连胜，展现强劲实力。杭州队蝉联国际象棋甲级联赛冠军。群众体育方面，杭州上城打造信用“加分”、体育“加码”的健身惠民新场景，运动健康中心走红打开体育市场新空间，数智技术赋能体育消费。海峡两岸定向比赛在福清举办，促进交流。攀岩场所开放条件标准发布，为安全健身提供规范。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>短池游泳世锦赛第三日 中国队斩获二金二铜</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/tcdt/tcjsby/2026/1204/718633.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>短池游泳世锦赛在25米泳池进行，转身次数多、节奏快，对技术和爆发力要求更高。中国队斩获二金二铜，展现了在短距离项目上的突破。游泳是中国体育的传统优势项目，但短池与长池的技术差异常被忽视。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>奖牌榜上的数字让人振奋，但一枚金牌背后是运动员多年的枯燥训练。我们为冠军欢呼时，是否也关注那些没站上领奖台的选手？体育的魅力不只是赢，更是不断挑战极限的过程。下次看比赛，试着为最后一名鼓掌。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>体育与健康（人教版）九年级全一册·游泳运动；物理学（人教版）八年级下册第八章·运动和力（作用力与反作用力）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：25米的泳池，转身、蹬壁、冲刺，每一个动作都在毫秒间决定胜负。当中国选手触壁的那一刻，我们看到的是金牌，看不到的是每天上万米的划水。体育，从来不是一蹴而就的事。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>信用“加分” 体育“加码” 杭州上城打造健身惠民新场景</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/tcdt/tccyrh/2026/1204/718692.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>杭州上城区将个人信用与体育健身优惠挂钩，信用好的市民可以享受免费或低收费的健身服务。这是“信用+体育”的创新尝试，用激励而非强制的方式鼓励全民健身，也让守信变得“有用”。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>用信用换健身优惠，会不会变成“信用好的人更健康，信用差的人更少运动”？这种模式公平吗？如果推广到其他领域，比如信用好可以优先挂号，你支持吗？公共服务的普惠性和激励机制的边界在哪里？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（部编版）八年级上册第二单元·遵守社会规则（诚信）；体育与健康（人教版）七年级全一册·体育锻炼与健康</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：在杭州上城，信用好的人去健身房能打折。听起来像促销，其实是社会治理的新招——让守信者得实惠。但问题来了：信用分低的人，难道连健身的权利也要打折扣吗？</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">💰</div>
+      <h2>经济</h2>
+    </div>
+
+    <div class="overview">本周经济栏目围绕消费与创新展开。吉林冰雪消费持续升温，“南客北上”释放“冰雪+”消费热动能；浙江义乌“暖经济”升温，创意取暖产品走俏。中国解锁“票根经济”释放消费活力，数说经济关注新赛道里普通人的机遇。宏观层面，前三季度增速4.6%引发讨论，金观平文章指出中国经济优势正被重新定义。银发旅游如何适老又悦老，则折射文旅新观察。这些报道帮助同学们理解经济与日常生活的紧密联系。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>当前中国经济问答｜前三季度增速4.6%怎么看？</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261201_20068448.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>4.6%的增速在全球主要经济体中仍属较高水平，但低于往年。这背后是房地产调整、外部需求变化等多重因素。理解增速，不能只看数字，还要看就业、物价、居民收入等指标。经济增速放缓不等于“经济不好”，而是从高速增长转向高质量发展。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>4.6%是高还是低？如果你家收入增长4.6%，你会满意吗？国家经济和家庭账本不一样，但道理相通：增长慢了，是不是就要焦虑？换个角度，如果增长的质量提高了，比如环境更好、工作更轻松，慢一点是否也能接受？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（部编版）九年级下册第三单元·走向未来的少年（经济全球化）；数学（人教版）九年级上册第二十一章·一元二次方程（增长率问题）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：4.6%，这个数字最近频繁出现在新闻里。有人说“不及预期”，有人说“来之不易”。同一串数字，为什么解读如此不同？因为经济从来不是冷冰冰的统计，它连着每个人的饭碗和期待。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>中国解锁“票根经济”释放消费活力</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261201_20068403.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“票根经济”是指凭演出、赛事、电影票根享受餐饮、购物等折扣，把一次消费变成一串消费。它利用的是“消费惯性”——人们看完演出后往往愿意就近吃饭购物。这种模式把文化活动和商业消费串联起来，延长了消费链条。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>票根经济是聪明的营销，还是真正的消费升级？如果商家只是用折扣吸引你，但商品质量没变，这种“经济”能持久吗？反过来想，一张票根能带动多少消费？你上次看电影后，有没有顺便吃饭或逛街？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（部编版）八年级上册第四单元·维护国家利益（消费与经济发展）；地理（人教版）八年级上册第四章·中国的经济发展</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：看完一场演唱会，你会留着票根吗？现在，这张小纸片可能帮你吃火锅打八折。从“看完就走”到“凭票消费”，票根经济正在悄悄改变我们的消费习惯，也考验着商家的诚意。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌟</div>
+      <h2>人物</h2>
+    </div>
+
+    <div class="overview">本周人物栏目聚焦青少年成长与法治信仰。报道关注用优质出版帮助少年儿童扣好人生第一粒扣子，让残疾儿童青少年同享人生出彩机会。“阳光少年”成为育人新名片，贵州铜仁青少年泵道自行车竞技助成长。国家宪法日之际，图知道栏目呈现青年与宪法同行，评论呼吁让法治信仰在青少年心中拔节生长。“村MMA”为草根青年播撒希望种子，第十一届中国奥委会青年营在杭州收官。这些故事展现新时代青少年的多样风采。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>让残疾儿童青少年同享人生出彩机会</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261203_2111549543.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>融合教育是让残疾儿童进入普通学校随班就读，而不是隔离在特殊学校。这不仅是教育公平的体现，也有助于培养所有学生的同理心。我国正推进“一人一案”的个别化教育，但师资、无障碍设施等仍是短板。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>如果你们班来了一位坐轮椅的同学，学校准备好了吗？融合教育不只是“收进来”，更要“教得好”。普通学生会不会觉得老师精力被分散？残疾同学会不会感到孤立？真正的平等，是提供适合每个人的支持，而不是简单地把人放在一起。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（部编版）八年级下册第四单元·崇尚法治精神（平等）；生物学（人教版）八年级下册第八单元·健康地生活</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：他坐在轮椅上，但体育课从不缺席——老师给他安排了专门的手部力量训练。融合教育，不是让残疾孩子“像正常人一样”，而是让每个人都能找到自己的跑道。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>少年说·清风伴成长 | 新中国诞生的摇篮</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://www.k618.cn/txxhj/tsjhd/202612/t20261203_20069081.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“新中国诞生的摇篮”指的是西柏坡等革命圣地。1948年，中共中央在西柏坡指挥了三大战役，召开了七届二中全会，提出“两个务必”。这里被誉为“新中国从这里走来”的地方。少年说活动让青少年讲述红色故事，传承的是一种精神。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>红色故事该怎么讲，才能不变成背课文？如果只是重复时间地点，很难打动同龄人。但如果你站在西柏坡的土坯房前，想象自己就是那个年代的少年，你会做什么选择？历史不是过去，它一直在问我们同样的问题。</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>历史（部编版）八年级上册第七单元·人民解放战争；道德与法治（部编版）九年级上册第四单元·和谐与梦想（中国梦）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：西柏坡的土坯房里，一张旧地图上插满小旗。70多年前，一群年轻人在这里决定了一个国家的命运。今天，我们站在同样的土地上，该怎样讲述他们的故事？</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🍟</div>
+      <h2>时事薯条</h2>
+    </div>
+
+    
+
+    
+    
+    <div class="fries-grid">
+      
+      <div class="fries-card">
+        <div class="fries-title">非遗大会首次来华</div>
+        <div class="fries-comment">💬 文化自信的最好注脚，让世界看见中国非遗之美。</div>
+        <span class="fries-knowledge">📚 非物质文化遗产包括口头传统、表演艺术、传统手工艺等（历史·八年级下册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">基础教育新政出台</div>
+        <div class="fries-comment">💬 17项任务直指痛点，体育课比重提高值得期待。</div>
+        <span class="fries-knowledge">📚 义务教育年限目前为九年，延长需立法保障（道德与法治·八年级下册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">神舟二十三号返回</div>
+        <div class="fries-comment">💬 中外航天员联合飞行，太空合作彰显大国担当。</div>
+        <span class="fries-knowledge">📚 神舟飞船返回舱着陆需经历制动、减速、开伞等阶段（物理·八年级下册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">国家宪法日</div>
+        <div class="fries-comment">💬 宪法是根本法，青少年学法守法从日常做起。</div>
+        <span class="fries-knowledge">📚 宪法具有最高法律效力，是治国安邦总章程（道德与法治·八年级下册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">短池游泳世锦赛</div>
+        <div class="fries-comment">💬 二金二铜背后是运动员日复一日的刻苦训练。</div>
+        <span class="fries-knowledge">📚 短池泳道25米，转身次数多，对技术要求更高（体育与健康·七年级全一册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">冰雪消费升温</div>
+        <div class="fries-comment">💬 “南客北上”带热吉林雪场，冷资源变热经济。</div>
+        <span class="fries-knowledge">📚 东北地区冬季寒冷漫长，冰雪资源丰富（地理·八年级下册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">CR450动车组定型</div>
+        <div class="fries-comment">💬 中国高铁持续领跑，科技创新铸就大国重器。</div>
+        <span class="fries-knowledge">📚 动车组利用电动机驱动，能量转化效率高（物理·九年级全一册）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">校园足球快乐成长</div>
+        <div class="fries-comment">💬 贵州毕节校园足球场景丰富，体育育人活力足。</div>
+        <span class="fries-knowledge">📚 足球运动能提升心肺功能与团队协作能力（体育与健康·七年级全一册）</span>
+      </div>
+      
+    </div>
+    
+
+    
+    
+  </section>
+  
+
+  <!-- ============ 副刊 ============ -->
+  
+  <section class="supplement">
+    <h2>🎭 副刊</h2>
+    <div class="topic">本期话题：非遗如何活在当下</div>
+    
+    <div class="perspective">
+      <div class="role">非遗研究学者</div>
+      <p>非遗不是博物馆里的标本，而是活态的文明记忆。联合国教科文组织非遗大会首次在中国举办，说明中国在非遗保护上的实践得到国际认可。但保护不等于封存，真正的传承是让非遗回到社区、回到日常生活。比如新疆艾德莱斯绸，如果只放在展柜里，它就失去了生命力；当它变成年轻人喜欢的服饰、文创，非遗才真正“活”了。系统性保护需要记录、研究，更需要创造使用场景。同学们可以从身边非遗入手，了解一项技艺的前世今生，思考它今天还能怎样被使用。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">中学语文教师</div>
+      <p>非遗是写作的富矿。很多同学写作文觉得没素材，其实非遗里藏着无数故事：一位老艺人的坚守、一门手艺的兴衰、一次节庆的热闹。本周新闻里“奶皮子咖啡”“艾德莱斯绸”就是很好的例子——传统与现代碰撞，产生新味道。我建议同学们做一次小调查：家乡有什么非遗？它现在还有人学吗？年轻人怎么看？把这些真实细节写进作文，比堆砌辞藻更有力量。同时，非遗中的口头传统、民间故事也是锻炼叙事能力的绝佳材料。读非遗、写非遗，就是在传承文化。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">文化创意产业从业者</div>
+      <p>非遗要“活”，得靠创意转化。我们做文创时发现，年轻人不是不喜欢传统，而是不喜欢说教式呈现。把非遗元素提取出来，用现代设计语言重新表达，市场反馈往往很好。比如将传统纹样用在手机壳、帆布包上，把非遗乐声融入流行音乐。但要注意，创意不能胡编乱造，必须尊重文化内核。本周新闻里“非遗融入烟火日常”正是这个方向。对中学生来说，可以尝试用社团活动做非遗主题设计，或者用短视频记录身边手艺人的故事。传播也是传承，让更多人看见，非遗才有未来。</p>
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 观点碰撞 ============ -->
+  
+  <section class="debate">
+    <h2>⚔️ 观点碰撞</h2>
+    <div class="debate-topic">本期话题：延长义务教育年限可行吗</div>
+    <div class="debate-sides">
+      
+      <div class="side side-a">
+        <span class="side-label">观点 A</span>
+        支持延长义务教育年限。首先，延长年限可以减轻家庭负担，尤其对农村和困难家庭，免费教育能让孩子多读几年书。其次，当前产业升级需要更高素质的劳动者，延长义务教育有助于提升全民基础素养。再次，国际上不少国家义务教育年限超过九年，延长是趋势。本周基础教育新政提出“探索延长义务教育年限”，说明国家在认真研究。可以先从高中阶段免费起步，逐步推进。教育公平是社会公平的基础，延长年限能让更多孩子站在同一起跑线上。
+      </div>
+      
+      
+      <div class="side side-b">
+        <span class="side-label">观点 B</span>
+        延长义务教育年限需谨慎。义务教育具有强制、免费、普及属性，延长意味着巨大财政投入。当前九年义务教育在部分地区质量仍不均衡，应先巩固现有成果，把资源用在提高教师待遇、改善乡村学校条件上。盲目延长可能稀释资源，反而拉大差距。此外，高中阶段教育类型多样，强制延长可能限制学生选择职业教育。更务实的做法是逐步扩大免费范围、提高资助标准，而非急于改变义务教育年限。教育决策要算长远账，也要算现实账。
+      </div>
+      
+    </div>
+    
+    <div class="stance">
+      <span class="stance-label">🤔 AI 的立场</span>
+      双方都有合理前提。支持方的前提是财政可持续且资源分配公平；反对方的前提是当前义务教育质量短板尚未补齐。问题的关键不在“延不延”，而在“怎么延、何时延”。如果延长年限的同时能确保师资、经费、课程同步跟上，并保留职业教育选择空间，那么延长就是利好；如果只是年限延长而质量不升，则可能事与愿违。本周新政用“探索”二字，恰恰说明这是需要试点和论证的复杂议题。同学们可以关注本地教育投入和学校条件，形成自己的判断。
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 本周思考题 ============ -->
+  
+  <section class="discussion">
+    <h2>💡 本周思考题</h2>
+    <div class="question">非物质文化遗产离我们很远吗？请结合本周新闻，谈谈你身边的一项非遗，以及它怎样才能被更多年轻人喜欢。</div>
+    
+    <div class="hints">
+      <div class="hints-title">🧭 思路提示</div>
+      <ul><li>先查一查家乡或学校附近有什么非遗项目，了解它的历史与现状。</li><li>观察年轻人对这项非遗的态度：是陌生、好奇还是喜欢？原因是什么？</li><li>思考传播方式：短视频、文创、校园社团、节庆活动，哪种更有效？</li></ul>
+    </div>
+    
+    
+    <div class="writing-tips">
+      <div class="hints-title">✍️ 写作建议</div>
+      <p>写作时避免写成非遗知识介绍。可以从一次具体经历切入，比如在庙会看到糖画、在短视频刷到非遗乐声。用细节描写让读者“看见”这项非遗，再分析它面临的困境或新机会。提出建议要具体，比如“把非遗纹样做成校服徽章”“邀请手艺人进社团课”。结尾可以回到“活态传承”的概念，强调每个人都可以是非遗的传播者。注意引用本周新闻中的例子，如艾德莱斯绸、奶皮子咖啡，让文章有时代感。</p>
+    </div>
+    
+  </section>
+  
+
+  <footer>
+    <div><span class="brand">大少年新闻周报</span> · 每周六更新</div>
+    <div>由 DeepSeek 生成分析 · 数据来自新华网、人民网等公开新闻源</div>
+    <div>本报告仅供学习参考</div>
+  </footer>
+</div>
+</body>
+</html>
