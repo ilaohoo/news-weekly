@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大少年新闻周报 · 2026-12-19</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #1a1a1a; line-height: 1.75;
+    padding: 16px; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* ===== 封面 ===== */
+  .cover {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffb347 100%);
+    color: #fff; padding: 44px 34px; border-radius: 20px;
+    margin-bottom: 26px; box-shadow: 0 12px 32px rgba(255,107,53,0.22);
+    position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -80px; right: 60px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cover-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 5px 14px; border-radius: 20px; font-size: 13px;
+    margin-bottom: 16px; backdrop-filter: blur(4px);
+  }
+  .cover h1 { font-size: 32px; margin-bottom: 18px; letter-spacing: 1px; }
+  .cover .headline {
+    font-size: 19px; line-height: 1.6; font-weight: 500;
+    padding: 16px 20px; background: rgba(255,255,255,0.16);
+    border-radius: 12px; margin-bottom: 20px; backdrop-filter: blur(4px);
+  }
+  .cover .keywords { margin-bottom: 22px; }
+  .cover .keyword {
+    display: inline-block; background: rgba(255,255,255,0.28);
+    padding: 4px 12px; border-radius: 14px; font-size: 13px;
+    margin: 0 8px 8px 0;
+  }
+  .cover .points { list-style: none; }
+  .cover .points li {
+    padding: 8px 0 8px 24px; position: relative; font-size: 15px;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+  }
+  .cover .points li:last-child { border-bottom: none; }
+  .cover .points li::before {
+    content: "▸"; position: absolute; left: 0; opacity: 0.85;
+  }
+
+  /* ===== 栏目 ===== */
+  .category {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px solid #f5f5f5;
+  }
+  .category-title .icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: linear-gradient(135deg, #ff6b35, #f7931e);
+    box-shadow: 0 4px 12px rgba(255,107,53,0.25);
+  }
+  .category-title h2 { font-size: 22px; color: #ff6b35; font-weight: 700; }
+
+  .overview {
+    background: linear-gradient(135deg, #fff8f3 0%, #fff3ec 100%);
+    padding: 20px 22px; border-radius: 14px; margin-bottom: 26px;
+    font-size: 15px; color: #444; line-height: 1.8;
+    border-left: 4px solid #ffb347;
+  }
+
+  /* ===== 重点新闻 ===== */
+  .highlight {
+    padding-top: 24px; margin-top: 24px; border-top: 1px dashed #ebeef2;
+  }
+  .highlight:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+  .highlight h3 {
+    font-size: 18px; margin-bottom: 10px; line-height: 1.5; color: #222;
+  }
+  .highlight .meta {
+    font-size: 13px; color: #999; margin-bottom: 18px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .highlight .meta .source-tag {
+    background: #f5f5f5; color: #666; padding: 2px 10px;
+    border-radius: 10px; font-size: 12px;
+  }
+  .highlight .meta a { color: #ff6b35; text-decoration: none; font-weight: 500; }
+  .highlight .meta a:hover { text-decoration: underline; }
+
+  .dimension {
+    margin-bottom: 12px; padding: 14px 18px;
+    background: #fafbfc; border-radius: 12px;
+    border-left: 4px solid #ddd; transition: background 0.2s;
+  }
+  .dimension:hover { background: #f5f7fa; }
+  .dimension .label {
+    font-weight: 600; font-size: 13px; margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .dimension p { font-size: 14px; color: #333; line-height: 1.8; }
+  .dimension.knowledge { border-left-color: #4a90e2; }
+  .dimension.knowledge .label { color: #4a90e2; }
+  .dimension.history { border-left-color: #8e6e53; }
+  .dimension.history .label { color: #8e6e53; }
+  .dimension.global { border-left-color: #16a085; }
+  .dimension.global .label { color: #16a085; }
+  .dimension.thinking { border-left-color: #9b59b6; }
+  .dimension.thinking .label { color: #9b59b6; }
+  .dimension.subject { border-left-color: #27ae60; }
+  .dimension.subject .label { color: #27ae60; }
+  .dimension.writing { border-left-color: #e67e22; }
+  .dimension.writing .label { color: #e67e22; }
+
+  /* ===== 时事薯条 ===== */
+  .fries-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  .fries-card {
+    background: #fffdf5; border-radius: 12px; padding: 14px 18px;
+    border-left: 4px solid #f5b041;
+  }
+  .fries-card .fries-title {
+    font-size: 15px; font-weight: 600; color: #333; margin-bottom: 6px;
+  }
+  .fries-card .fries-comment {
+    font-size: 13px; color: #666; margin-bottom: 6px;
+  }
+  .fries-card .fries-knowledge {
+    font-size: 12px; color: #d68910;
+    background: #fff8e6; padding: 4px 10px; border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* ===== 副刊 ===== */
+  .supplement {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff; border-radius: 20px; padding: 36px 32px;
+    margin-bottom: 24px; box-shadow: 0 8px 24px rgba(44,62,80,0.2);
+  }
+  .supplement h2 {
+    font-size: 24px; margin-bottom: 10px; display: flex;
+    align-items: center; gap: 10px; color: #fff;
+  }
+  .supplement .topic {
+    font-size: 15px; opacity: 0.85; margin-bottom: 26px;
+    padding-left: 34px;
+  }
+  .perspective {
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 14px;
+    border-left: 3px solid #ffb347;
+    backdrop-filter: blur(4px);
+  }
+  .perspective:last-child { margin-bottom: 0; }
+  .perspective .role {
+    font-size: 13px; font-weight: 600; color: #ffb347;
+    margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .perspective p { font-size: 14px; line-height: 1.85; color: #eaeaea; }
+
+  /* ===== 观点碰撞 ===== */
+  .debate {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .debate h2 {
+    font-size: 22px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; color: #c0392b;
+  }
+  .debate .debate-topic {
+    font-size: 16px; color: #555; margin-bottom: 24px;
+    padding-left: 34px;
+  }
+  .debate-sides {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .debate-sides { grid-template-columns: 1fr; }
+  }
+  .side {
+    padding: 18px 20px; border-radius: 14px; font-size: 14px; line-height: 1.8;
+  }
+  .side-a {
+    background: #eaf4fd; border-left: 4px solid #3498db; color: #2c3e50;
+  }
+  .side-b {
+    background: #fdeaea; border-left: 4px solid #e74c3c; color: #2c3e50;
+  }
+  .side .side-label {
+    font-weight: 700; font-size: 13px; margin-bottom: 8px; display: block;
+  }
+  .side-a .side-label { color: #3498db; }
+  .side-b .side-label { color: #e74c3c; }
+  .stance {
+    background: #f8f9fa; padding: 18px 20px; border-radius: 14px;
+    border-left: 4px solid #95a5a6; font-size: 14px; line-height: 1.8;
+    color: #444;
+  }
+  .stance .stance-label {
+    font-weight: 700; font-size: 13px; color: #7f8c8d;
+    margin-bottom: 8px; display: block;
+  }
+
+  /* ===== 思考题 ===== */
+  .discussion {
+    background: linear-gradient(135deg, #fffbea 0%, #fff5d6 100%);
+    border-radius: 20px; padding: 34px 32px; margin-bottom: 24px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+    border: 1px solid #ffe4a8;
+  }
+  .discussion h2 {
+    font-size: 22px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px; color: #d68910;
+  }
+  .discussion .question {
+    font-size: 17px; font-weight: 600; color: #333;
+    padding: 18px 20px; background: #fff; border-radius: 12px;
+    margin-bottom: 20px; line-height: 1.7;
+    border-left: 4px solid #f5b041;
+  }
+  .hints-title {
+    font-size: 14px; font-weight: 600; color: #d68910;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hints ul { list-style: none; margin-bottom: 20px; }
+  .hints li {
+    padding: 8px 0 8px 22px; position: relative;
+    font-size: 14px; color: #555;
+  }
+  .hints li::before {
+    content: "○"; position: absolute; left: 0; color: #f5b041;
+    font-weight: bold;
+  }
+  .writing-tips {
+    background: #fff; border-radius: 12px; padding: 16px 20px;
+  }
+  .writing-tips p { font-size: 14px; color: #555; line-height: 1.8; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center; color: #999; font-size: 13px;
+    padding: 32px 0 12px; line-height: 1.8;
+  }
+  footer .brand { color: #ff6b35; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ 封面导读 ============ -->
+  
+  <header class="cover">
+    <div class="cover-badge">📅 2026-12-19 · 每周六更新</div>
+    <h1>📰 大少年新闻周报</h1>
+    <div class="headline">G20峰会中国方案引关注，科技突破与民生保障并进</div>
+    
+    <div class="keywords">
+      <span class="keyword"># G20峰会</span><span class="keyword"># 可重复使用火箭</span><span class="keyword"># 中央经济工作会议</span><span class="keyword"># 海南自贸港</span><span class="keyword"># 全球治理</span>
+    </div>
+    
+    
+    <ul class="points">
+      <li>习近平主席出席G20峰会，提出全球治理中国方案</li><li>智神星一号可重复使用火箭垂直起降试验成功</li><li>中央经济工作会议部署明年经济工作，强调民生保障</li><li>海南自贸港封关一年，开放红利持续释放</li><li>日本通过新版安保三文件，外交部表明立场</li>
+    </ul>
+    
+  </header>
+  
+
+  <!-- ============ 各栏目 ============ -->
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔥</div>
+      <h2>头条</h2>
+    </div>
+
+    <div class="overview">本周头条聚焦习近平主席的G20峰会之行，从迈阿密峰会纪实到“三个始终有利于”标定人工智能方向，展现中国在全球治理中的引领作用。同时，《习近平谈治国理政》第五卷民族文字版发行、共青团中央宣讲五中全会精神等，体现思想引领与青年动员。头条新闻以高层外交和内政部署为主，帮助同学们理解中国在世界舞台上的角色与担当。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>习近平主席以三个“始终有利于”标定人工智能发展前进方向</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/xtt/202612/t20261219_20070998.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>人工智能（AI）是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新技术科学。它包含机器学习、自然语言处理、计算机视觉等子领域。AI发展需要大量数据、算法和算力支撑，同时带来伦理、安全、就业等挑战。中国正加快AI立法和标准制定，推动AI与实体经济融合。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>人工智能概念始于1956年达特茅斯会议，此后经历多次高潮与低谷。21世纪深度学习兴起，AI进入爆发期。中国自2017年发布《新一代人工智能发展规划》，将AI上升为国家战略，近年来在应用层面走在世界前列。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国、欧盟、日本等主要经济体均将AI视为战略制高点。欧盟侧重伦理监管，美国强调创新领先，中国则主张发展与安全并重，倡导全球AI治理合作，推动构建人类命运共同体。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>AI发展应该优先考虑效率还是安全？如何平衡技术创新与隐私保护？中国提出的“始终有利于”原则，体现了怎样的治理思路？作为中学生，我们应如何适应AI时代？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中信息技术必修1《数据与计算》第四单元·人工智能初步；人教版初中道德与法治九年级上册第二单元·民主与法治（科技相关法治意识）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：科技向善，青年担当。开头示例：当人工智能悄然走进我们的生活，从语音助手到自动驾驶，科技正以前所未有的速度改变世界。习近平主席提出的“三个始终有利于”，为我们指明了方向——技术发展必须服务于人类福祉。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>为促进共同发展聚合力　为完善全球治理谋动力——国际社会高度评价习近平主席出席二十国集团领导人第二十一次峰会</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261219_20071004.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>二十国集团（G20）是国际经济合作主要论坛，成员包括主要发达经济体和新兴经济体，涵盖全球约85%的GDP、75%的贸易和三分之二的人口。G20峰会旨在推动全球经济增长、完善金融治理、应对气候变化等。中国在G20中倡导开放包容、合作共赢，推动全球治理体系改革。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>G20成立于1999年，最初为财长和央行行长会议。2008年国际金融危机后升格为领导人峰会，成为全球经济治理核心平台。中国自2016年杭州峰会起，持续为G20贡献中国方案，推动其从危机应对向长效治理转型。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>G20内部存在不同诉求：发达国家关注规则制定，新兴市场要求更大话语权。中国作为最大发展中国家，在G20中扮演桥梁角色，推动南南合作与南北对话，促进更加公平合理的全球治理。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>全球治理面临哪些挑战？中国为什么强调“共商共建共享”？作为世界公民，我们如何理解“人类命运共同体”？G20峰会成果如何影响普通人的生活？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中思想政治选择性必修1《当代国际政治与经济》第四单元·国际组织（G20）；人教版初中道德与法治九年级下册第一单元·我们共同的世界。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：携手构建人类命运共同体。开头示例：在G20峰会上，习近平主席为全球发展注入信心。世界正经历百年未有之大变局，没有哪个国家能独善其身。唯有团结合作，才能共克时艰，共创繁荣。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🇨🇳</div>
+      <h2>中国</h2>
+    </div>
+
+    <div class="overview">国内新闻呈现多元图景：近50国代表走进浙江感受发展活力，新疆系列报道展现民族风情与现代农业，甘肃会宁震区雪中救援温暖人心，智神星一号火箭试验成功彰显科技实力，海南自贸港封关一年成果丰硕。此外，童装质量不合格通报提醒消费者关注产品安全。这些新闻从乡村振兴到科技创新，从对外开放到民生安全，勾勒出真实、立体的中国。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>一批次童装不合格ZARA关联公司被通报，或致染色剂迁移影响儿童身体健康</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261218_20070918.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>服装中的有害物质如可分解致癌芳香胺染料、甲醛、重金属等可能通过皮肤接触影响健康。儿童皮肤娇嫩，对有害物质更敏感。国家标准GB 31701-2015《婴幼儿及儿童纺织产品安全技术规范》对童装安全有严格要求，包括染色牢度、异味、pH值等。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国童装安全标准历经多次修订，从2003年《国家纺织产品基本安全技术规范》到2015年专门针对婴幼儿及儿童纺织产品的强制性标准，监管日益严格。近年来，市场监管部门加大抽查力度，曝光不合格产品。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>欧盟REACH法规对纺织品中有害物质限制严格，美国消费品安全委员会（CPSC）对儿童产品有专门规定。中国标准与国际接轨，但在执行和监管方面仍需加强，消费者安全意识也有待提高。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>企业追求利润与保障安全如何平衡？消费者如何辨别安全童装？监管部门应如何加强事后追责？作为消费者，你会关注服装标签上的安全类别吗？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中化学九年级下册第十二单元·化学与生活（合成材料）；人教版初中道德与法治八年级下册第三单元·人民当家作主（消费者权益）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：安全无小事，责任重于山。开头示例：一件看似漂亮的童装，可能隐藏着健康隐患。ZARA关联公司被通报，再次敲响警钟：儿童用品安全容不得半点马虎。企业须自律，监管须严格，消费者须警惕。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>近50国代表走进浙江 看见中国发展多元图景</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261218_20070908.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>浙江是中国经济发展最活跃的省份之一，以数字经济、民营经济、绿色发展著称。杭州是电子商务之都，义乌是全球小商品集散中心，安吉余村是“绿水青山就是金山银山”理念发源地。浙江的多元发展体现了中国式现代化的地方实践。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>浙江是中国改革开放先行地之一，从“鸡毛换糖”到全球电商，民营经济活力强劲。2005年习近平同志在浙江提出“绿水青山就是金山银山”，指引浙江绿色发展。近年来，浙江建设共同富裕示范区，探索高质量发展路径。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>许多发展中国家面临发展与环保的矛盾。浙江的实践表明，经济增长与生态保护可以并行。中国通过分享浙江经验，为全球可持续发展提供参考，推动落实联合国2030年可持续发展议程。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>什么是高质量发展？浙江的多元图景中，哪些经验值得其他地区借鉴？作为中学生，你眼中的家乡发展有哪些亮点和不足？如何用创新思维看待区域发展？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中地理必修第二册第三章·产业区位因素；人教版初中道德与法治九年级上册第一单元·富强与创新（高质量发展）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：看见中国，读懂发展。开头示例：近50国代表走进浙江，他们看到的不仅是山水之美，更是发展之变。从数字经济到绿色乡村，浙江的多元图景是中国式现代化的生动注脚。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌍</div>
+      <h2>世界</h2>
+    </div>
+
+    <div class="overview">国际新闻围绕G20峰会展开，中国务实行动回答全球治理之问，全球治理倡议为公平秩序提供框架。日本通过新版“安保三文件”引发外交部回应，东京审判对南京大屠杀的司法定论不容模糊，抗战纪念馆举办审判日本战犯专题展，提醒铭记历史。法国出生大熊猫双胞胎回国、美国外教的中国情缘等故事，则展现文化交流的温情。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>外交部发言人就日本政府通过新版“安保三文件”答记者问</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261219_20071003.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>日本“安保三文件”指《国家安全保障战略》《国家防卫战略》和《防卫力整备计划》，是日本防务政策的核心文件。2022年日本通过新版三文件，提出拥有“反击能力”（对敌基地攻击能力），大幅增加防卫费，引发周边国家关注。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>二战后日本和平宪法规定放弃战争、不保持战力。但近年来日本逐步突破专守防卫，解禁集体自卫权，增加防卫预算。新版安保三文件标志着日本防务政策重大转变，引发对日本是否重走军事大国道路的担忧。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>亚太地区安全格局复杂，日本防务转向影响地区稳定。中国主张和平发展，呼吁日本尊重历史、坚持专守防卫。美国支持日本增强防务，但地区国家普遍警惕日本军事扩张。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>日本为何调整防务政策？这对东亚安全有何影响？中国应如何应对？作为中学生，我们应如何理性看待中日关系？历史问题与现实安全如何平衡？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中历史必修中外历史纲要（下）第七单元·两次世界大战、十月革命与国际秩序的演变（二战及战后国际秩序）；人教版初中道德与法治九年级下册第二单元·世界舞台上的中国。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：铭记历史，守护和平。开头示例：日本新版安保三文件引发关注。历史不容忘却，和平需要守护。作为新时代青年，我们应牢记历史教训，珍爱和平，同时坚定维护国家利益。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>法国出生大熊猫双胞胎“欢黎黎”“圆嘟嘟”启程回国</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261218_20070862.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>大熊猫是中国特有物种，被誉为“活化石”和“中国国宝”。大熊猫国际合作研究始于20世纪90年代，中国与多国开展大熊猫保护合作，涉及繁育、科研、公众教育等。海外出生的大熊猫幼崽通常在两到四岁时回国。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>大熊猫外交历史悠久，从唐代赠送熊猫到现代合作研究，大熊猫成为中外友好的象征。2012年“欢黎黎”和“圆嘟嘟”在法国博瓦勒动物园出生，是首对在法国出生的大熊猫双胞胎，备受关注。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>大熊猫保护是全球生物多样性保护的标志性案例。中国与17个国家开展大熊猫合作，分享保护经验。大熊猫“伞护效应”带动了栖息地其他物种保护，为全球生态保护提供中国智慧。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>大熊猫为什么能成为“外交大使”？动物保护与国际合作有何意义？海外出生的大熊猫回国，体现了怎样的保护理念？我们如何参与生物多样性保护？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中生物选择性必修2《生物与环境》第四单元·人与环境（生物多样性保护）；人教版初中道德与法治九年级下册第二单元·世界舞台上的中国（文化软实力）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：熊猫为媒，友谊长存。开头示例：两只在法国出生的大熊猫双胞胎启程回国，它们不仅是萌宠，更是中法友谊的使者。从“熊猫外交”到全球生物多样性保护，中国用行动诠释大国责任。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔬</div>
+      <h2>科学</h2>
+    </div>
+
+    <div class="overview">科技领域亮点频现：AI账单折射消费新趋势，生物制造产业规模突破1.25万亿元，粮食稳产增产依靠科技，无人驾驶体验走进北京。教育科学方面，问题化学习研究中心成立，超导研究取得重大突破，思政课建设守正创新，甘肃肃南AI扎根草原课堂。这些新闻展示科技如何改变生活、赋能教育，激发同学们对创新的兴趣。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>我国生物制造产业总规模突破1.25万亿元</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261217_20070753.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>生物制造是利用生物体（如微生物、细胞）进行物质加工合成的先进制造方式，涵盖生物医药、生物材料、生物能源、生物农业等领域。它绿色低碳、可持续，是未来产业重要方向。中国生物制造产业规模快速增长，技术水平不断提升。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>生物制造古已有之，如酿酒、发酵。现代生物技术始于20世纪70年代基因工程。21世纪合成生物学兴起，使生物制造进入新阶段。中国在氨基酸、维生素、生物基材料等领域形成产业优势。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国、欧盟等将生物制造列为战略重点，加大研发投入。中国生物制造规模全球领先，但在高端产品、核心菌种等方面仍有差距。全球生物制造竞争加剧，合作与竞争并存。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>生物制造如何助力“双碳”目标？传统化工与生物制造如何互补？中国生物制造如何突破“卡脖子”技术？作为中学生，你对生物科技感兴趣吗？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中生物选择性必修3《生物技术与工程》第一单元·发酵工程；人教版初中化学九年级下册第十二单元·化学与生活（有机合成材料）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：绿色制造，未来已来。开头示例：1.25万亿元！生物制造产业规模突破的背后，是科技创新的力量。用微生物生产材料、用细胞制造药物，生物制造正悄然改变我们的生产生活方式，助力绿色低碳发展。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>在超导研究领域取得重大突破</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261219_2111555433.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>超导是某些材料在低于临界温度时电阻突然消失的现象。超导体具有零电阻和完全抗磁性，可用于磁悬浮、核磁共振、电力传输等。但传统超导需极低温，寻找室温超导是科学界梦想。中国科学家在高温超导机理和材料探索上取得新进展。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>1911年昂内斯发现超导现象，此后科学家不断探索。1986年铜氧化物高温超导发现，掀起研究热潮。中国在铁基超导等领域取得国际领先成果。近年来，高压氢化物超导研究引发关注，但室温超导仍未实现。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>超导研究是全球竞争焦点，美国、日本、欧洲均投入巨资。中国在超导材料、应用技术方面进步显著，部分领域领跑。国际合作与竞争并存，室温超导突破将带来技术革命。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>基础研究为何重要？超导研究看似遥远，却可能改变未来。科学探索需要怎样的精神？如何平衡基础研究与应用开发？作为中学生，如何培养科学兴趣？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版高中物理选择性必修2《电磁感应》第二章·电磁感应（超导现象）；人教版初中物理九年级全一册第二十章·电与磁。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：探索未知，永不止步。开头示例：从零电阻到磁悬浮，超导研究不断突破人类认知边界。中国科学家在超导领域的重大突破，是勇攀科技高峰的生动写照。科学探索没有终点，唯有好奇与坚持，才能点亮未来。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🎨</div>
+      <h2>文化</h2>
+    </div>
+
+    <div class="overview">文化栏目融合传统与红色记忆：用中华优秀传统文化涵养党性，故宫文物精品展在河北展出，非遗进校园让戏曲、皮影润泽童心，长征会师历史意义被重温，高校博物馆讲好中华民族共同体故事。同时，新加坡导演直面抗日历史、中美关系历史性一年等报道，从文化视角解读历史与现实，引导同学们在文化自信中汲取成长力量。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>“紫禁冀韵——故宫文物精品展”在河北博物院展出</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261213_20070229.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>故宫博物院藏有186万余件文物，涵盖书画、陶瓷、青铜器、玉器等。故宫文物展览是传播中华优秀传统文化的重要方式。“紫禁冀韵”展览精选故宫文物，结合河北地域文化，展现中华文明的博大精深。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>故宫建于明永乐年间，是明清两代皇宫，1925年成立故宫博物院。抗战时期，故宫文物南迁，历时十余年，行程数万里，文物基本无损，堪称文化保护奇迹。如今，故宫文物多次赴各地展览，让文物“活”起来。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>世界各大博物馆如大英博物馆、卢浮宫等也通过特展传播文化。中国博物馆近年来策展水平提升，数字化展示、文创产品开发等创新举措，让传统文化更贴近公众，国际影响力增强。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>文物展览的意义是什么？如何让传统文化“活”起来？博物馆如何吸引年轻人？作为中学生，你参观博物馆时最关注什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中历史七年级下册第三单元·明清时期（故宫建筑）；人教版高中美术必修《美术鉴赏》第三单元·中国美术鉴赏（古代工艺美术）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：让文物说话，让历史鲜活。开头示例：一件件故宫文物在河北博物院展出，诉说着紫禁城的故事。文物不是冰冷的器物，而是文明的载体。当我们驻足凝视，历史便在我们眼前复活。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>江苏镇江：乐学皮影技艺 感受非遗魅力</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzcg/xwy/tpxw/202612/t20261217_2111554928.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>皮影戏是中国民间古老的传统艺术，用兽皮或纸板做成人物剪影，在灯光照射下用隔亮布进行表演，配以唱腔和音乐。2011年，中国皮影戏入选联合国教科文组织人类非物质文化遗产代表作名录。皮影戏融合绘画、雕刻、音乐、表演等多种艺术。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>皮影戏起源于西汉，兴盛于唐宋，元代传至西亚和欧洲。明清时期皮影戏遍布全国，形成不同流派。近代因电影等冲击而衰落，近年来随着非遗保护力度加大，皮影戏进校园、进社区，焕发新生。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>皮影戏在印度、印尼、土耳其等国也有类似艺术形式。中国皮影戏以其精湛雕刻和独特唱腔闻名。联合国教科文组织非遗名录推动全球保护，中国经验为世界提供借鉴。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>非遗保护与现代化如何协调？皮影戏进校园有何意义？年轻人如何传承传统文化？传统艺术如何创新吸引当代观众？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版初中美术八年级下册第四单元·传统艺术（皮影戏）；人教版初中音乐七年级下册第五单元·戏曲音乐。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：非遗传承，少年担当。开头示例：灯光亮起，皮影在幕布上跳跃，古老的皮影戏在校园里焕发新生。非遗不是尘封的记忆，而是活着的文化。当少年们拿起皮影，传承的种子便在心中生根发芽。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">📖</div>
+      <h2>教育</h2>
+    </div>
+
+    <div class="overview">教育新闻关注教师队伍与学生成长：少先队辅导员队伍建设推进会召开，河南推动高校双创教育升级，上海交大“交我办”一站式服务，江苏泰州厨艺大赛、重庆沙坪坝留学生学医、冰场课程扎根校园等，展现教育多元探索。发展性评价激活县中教师、引导课堂发言机会、为青年教师板书赋能等话题，贴近教学一线，值得师生共同思考。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>冰场“破冰” 课程“扎根”</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261219_2111555445.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>这篇报道讲述了学校通过开设冰上课程，打破冰雪运动进校园的壁垒，让课程真正扎根。冰雪运动进校园是“带动三亿人参与冰雪运动”的延续，也是体教融合的体现。学校通过与社会冰场合作、引入专业教练等方式，解决了场地和师资难题，让学生不仅学会滑冰，更在运动中磨炼意志。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>冰雪课程从“破冰”到“扎根”，关键在于是否真正融入日常教学。如果只是偶尔体验，效果有限；只有成为常规课程，才能培养学生终身运动的习惯。你们学校有哪些特色体育课程？它们是如何坚持下来的？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《体育与健康》八年级全一册·冰雪运动章节；人教版《道德与法治》九年级上册第四单元·和谐与梦想（体教融合部分）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：冬天，操场上不再只有跑步和做操，还有一群踩着冰刀的身影。从“破冰”到“扎根”，冰雪课程走进校园，不仅让学生感受到运动的快乐，更让坚持与合作在冰面上悄悄生长。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>一碗夜宵暖备考——重庆交通大学以细微处关怀陪伴学子成长成才</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzcg/xwy/wzxw/202612/t20261217_2111554862.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>重庆交通大学在备考期间为学子提供免费夜宵，这一细微举措体现了高校以生为本的关怀。夜宵不仅温暖了学生的胃，更缓解了备考压力，营造了温馨的校园氛围。这种关怀是高校育人工作的一部分，通过解决学生的实际需求，增强学生的归属感和幸福感。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>一碗夜宵看似小事，却折射出教育的大情怀。真正的关怀往往藏在细节里，它不需要轰轰烈烈，却能直抵人心。你在学校感受过哪些“小温暖”？这些细节对你的成长有什么影响？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》七年级下册第三单元·在集体中成长（集体温暖部分）；人教版《思想政治》必修一第二单元·经济发展与社会进步（民生关怀）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：深夜的图书馆灯火通明，一碗热腾腾的夜宵被悄悄送到备考学子手中。重庆交通大学的这一举动，让寒冷的冬夜多了几分暖意。教育，有时就是一碗夜宵的温度。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">⚽</div>
+      <h2>体育</h2>
+    </div>
+
+    <div class="overview">体育栏目充满活力：雪地足球欢乐多，北京“双奥100”快闪店打造消费新场景，“扬超”踢出全民足球烟火气，国际奥委会设立奥运津贴，举重多哈资格赛中国队获11金，西部地区体教融合足球青训试点座谈，深圳街超获亚足联草根奖。赛事增速推动体育消费，户外运动服装折射新偏好，青少年体育发展根基不断夯实。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>国际奥委会设立奥运津贴</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/ywzx/2026/1218/719891.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>国际奥委会宣布设立奥运津贴，旨在为参加奥运会的运动员提供经济支持。这一举措有助于减轻运动员的经济负担，特别是那些来自经济欠发达地区的运动员，让他们能更专注于训练和比赛。津贴的设立也体现了国际奥委会对运动员权益的重视，是奥林匹克运动改革的一部分。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>奥运津贴的设立引发思考：运动员的付出是否应该得到经济回报？这会不会影响奥运会的业余精神？一方面，运动员需要生存和发展；另一方面，过度商业化可能背离奥林匹克初衷。你怎么看？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《体育与健康》九年级全一册·奥林匹克运动；人教版《思想政治》必修二第二单元·经济发展与社会进步（收入分配）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：当奥运圣火点燃，我们为运动员的拼搏喝彩，却很少想到他们背后的经济压力。国际奥委会设立奥运津贴，是对运动员付出的认可，也引发我们对体育公平与商业化的思考。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>西部地区体教融合足球青训体系建设试点座谈会召开 直面发展难题</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/tcdt/tcgldt/2026/1217/719811.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>西部地区体教融合足球青训体系建设试点座谈会聚焦西部足球青训的难点，如场地不足、教练短缺、升学通道不畅等。会议旨在通过体教融合，打通足球人才培养的堵点，让更多孩子既能踢球又能上学。这是落实《中国足球改革发展总体方案》的具体举措。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>体教融合的难点在于如何平衡学业与训练。如果踢球的孩子无法保障升学，家长就不愿支持。座谈会直面难题，说明改革进入深水区。你认为怎样才能让足球青训既出人才又不耽误学业？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》九年级下册第三单元·走向未来的少年（职业选择）；人教版《体育与健康》八年级全一册·足球运动</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：在西部的一些乡村学校，孩子们热爱足球却苦于没有场地和教练。体教融合青训体系建设试点座谈会直面这些难题，试图为他们的足球梦铺路。让踢球的孩子有未来，才是真正的体教融合。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">💰</div>
+      <h2>经济</h2>
+    </div>
+
+    <div class="overview">经济新闻聚焦中央经济工作会议精神：加强民生保障促进共同富裕，11月经济数据总体平稳、向新向优，三个维度读懂明年经济工作“施工图”，促进民营经济发展释放有力信号。东北冰雪经济全产业链发展、G20看全球经济治理中国方案、世界变局中中国经济的确定性力量等报道，帮助同学们理解中国经济稳中求进的内在逻辑。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>东北冰雪经济全产业链发展观察</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261218_20070860.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>东北地区依托冰雪资源，发展冰雪旅游、冰雪运动、冰雪装备制造等全产业链，推动经济振兴。冰雪经济不仅带动了餐饮、住宿等服务业，还促进了装备制造等实体经济发展。这是“冰天雪地也是金山银山”理念的生动实践，也是东北经济转型的重要方向。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>冰雪经济看似是“冷资源”，却做成了“热产业”。但发展冰雪经济不能只靠天吃饭，还需要完善基础设施、提升服务质量。你认为东北冰雪经济如何才能避免同质化竞争，实现可持续发展？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《地理》八年级下册第六章·北方地区（东北三省）；人教版《道德与法治》九年级上册第一单元·富强与创新（高质量发展）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：曾经，东北的冬天意味着寒冷和沉寂；如今，冰雪成了致富的“金钥匙”。从滑雪场到冰雕展，从雪地摩托到保暖装备，冰雪经济全产业链正在黑土地上蓬勃兴起。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>促进民营经济发展，中央经济工作会议释放有力信号</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261215_20070573.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中央经济工作会议强调促进民营经济发展壮大，释放出支持民营经济的积极信号。会议提出优化营商环境、破除市场准入壁垒、保护民营企业产权等举措。民营经济贡献了我国50%以上的税收、60%以上的GDP、70%以上的技术创新成果，是推动经济高质量发展的重要力量。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>民营经济是就业的主力军，也是创新的重要源泉。但民营企业常面临融资难、市场准入限制等问题。中央经济工作会议的信号如何转化为企业的实际获得感？你认为还需要哪些配套措施？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》八年级下册第三单元·人民当家作主（基本经济制度）；人教版《思想政治》必修二第二单元·经济发展与社会进步（民营经济）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：从街边小店到科技巨头，民营经济的身影无处不在。中央经济工作会议释放有力信号，为民营企业注入信心。让民营经济敢闯敢干，中国经济才能活力满满。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌟</div>
+      <h2>人物</h2>
+    </div>
+
+    <div class="overview">人物栏目讲述青年与榜样的故事：共青团十九届五中全会决议发布，美中青年接力守护民间友谊，伟大长征精神滋养青年，全国青少年三大球运动会立德树人，安徽“伙伴计划”点亮社区青少年成长路，思政春风让青年人才拔节生长。此外，杜特尔特长女的政治挫折、日本青年呼吁正视历史等，展现不同人物的选择与思考。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>伟大长征精神为青年提供丰厚精神滋养</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261217_2111554590.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>长征精神是中国共产党和红军在长征中形成的宝贵精神财富，包括不怕牺牲、艰苦奋斗、团结互助等内涵。文章强调长征精神对当代青年的滋养作用，鼓励青年从长征精神中汲取力量，走好新时代的长征路。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>长征精神诞生于战争年代，在和平年代是否还有价值？有人认为长征精神已经过时，也有人认为它永不过时。其实，每一代人有每一代人的长征，克服困难、坚定信念的精神内核永远不会过时。你心中的“长征”是什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《中国历史》八年级上册第五单元·从国共合作到国共对立（红军长征）；人教版《道德与法治》九年级上册第五单元·守望精神家园（民族精神）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：八十多年前，红军战士用双脚丈量了两万五千里长征；今天，青年一代用奋斗书写新时代的长征。长征精神从未远去，它像一盏明灯，照亮我们前行的路。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>安徽:"伙伴计划"点亮社区青少年成长路</h3>
+      <div class="meta">
+        <span class="source-tag">中国青年网</span>
+        <a href="https://news.youth.cn/gn/202612/t20261217_17019137.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>安徽“伙伴计划”是共青团组织的社会服务项目，通过招募志愿者与社区青少年结对，开展学业辅导、心理陪伴、兴趣培养等活动，帮助青少年健康成长。该计划重点关注留守儿童、困境儿童等群体，旨在构建社区青少年支持网络。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>“伙伴计划”用陪伴点亮成长路，说明青少年成长不仅需要物质支持，更需要情感关怀。志愿者与青少年结对，既是帮助他人，也是自我成长。你愿意成为这样的“伙伴”吗？为什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》七年级上册第二单元·友谊的天空（友谊的力量）；人教版《道德与法治》八年级上册第三单元·服务社会（奉献社会）</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：在安徽的社区里，有一群“大朋友”牵着“小朋友”的手，一起读书、游戏、谈心。‘伙伴计划’用陪伴温暖了青少年的成长路，也让志愿者收获了别样的成长。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🍟</div>
+      <h2>时事薯条</h2>
+    </div>
+
+    
+
+    
+    
+    <div class="fries-grid">
+      
+      <div class="fries-card">
+        <div class="fries-title">智神星一号试验成功</div>
+        <div class="fries-comment">💬 可重复使用火箭技术再进一步，商业航天未来可期。</div>
+        <span class="fries-knowledge">📚 火箭垂直起降需精准控制推力与姿态（物理·牛顿定律）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">ZARA童装抽检不合格</div>
+        <div class="fries-comment">💬 知名品牌更应守住安全底线，儿童健康不容试错。</div>
+        <span class="fries-knowledge">📚 染色剂迁移可能通过皮肤接触危害健康（化学·有机化合物）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">海南自贸港封关一年</div>
+        <div class="fries-comment">💬 开放红利逐步释放，自贸港成为制度创新试验田。</div>
+        <span class="fries-knowledge">📚 自由贸易港实行“一线放开、二线管住”（地理·区域发展）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">日本通过新版安保三文件</div>
+        <div class="fries-comment">💬 防务政策转向引发邻国关切，和平宪法面临考验。</div>
+        <span class="fries-knowledge">📚 日本和平宪法第九条放弃战争权（历史·二战后的世界）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">大熊猫双胞胎回国</div>
+        <div class="fries-comment">💬 国宝海外繁衍，架起中法友谊桥梁。</div>
+        <span class="fries-knowledge">📚 大熊猫属于濒危物种，保护需国际合作（生物·生物多样性）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">超导研究重大突破</div>
+        <div class="fries-comment">💬 基础研究突破有望推动能源与交通变革。</div>
+        <span class="fries-knowledge">📚 超导材料零电阻特性可减少电能损耗（物理·电磁学）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">AI账单折射消费新趋势</div>
+        <div class="fries-comment">💬 人工智能走进日常，算力消费成为新增长点。</div>
+        <span class="fries-knowledge">📚 AI服务按使用量计费，体现数字经济特征（信息技术）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">甘肃会宁震区雪中救援</div>
+        <div class="fries-comment">💬 不间断清雪排查灾情，守护群众安全温暖过冬。</div>
+        <span class="fries-knowledge">📚 地震后需防范次生灾害，冬季救援更需保障（地理·自然灾害）</span>
+      </div>
+      
+    </div>
+    
+
+    
+    
+  </section>
+  
+
+  <!-- ============ 副刊 ============ -->
+  
+  <section class="supplement">
+    <h2>🎭 副刊</h2>
+    <div class="topic">本期话题：AI时代，我们如何学习</div>
+    
+    <div class="perspective">
+      <div class="role">教育技术专家</div>
+      <p>AI正在重塑学习方式，从个性化推荐到智能辅导，技术让因材施教成为可能。但技术只是工具，关键在于如何引导学生主动思考、培养批判性思维。学校应探索AI与课堂的深度融合，避免陷入“技术至上”的误区，让AI成为教师的助手而非替代者。同时，要关注数字鸿沟，确保每个孩子都能受益于技术红利。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">中学教师</div>
+      <p>面对AI，教师角色需要转型：从知识传授者变为学习设计者。课堂上，AI可以帮我们批改作业、分析学情，但情感交流、价值观引导是机器无法替代的。我鼓励学生用AI查资料、拓思路，但必须强调诚信，作业要体现自己的思考。此外，AI时代更需注重培养提问能力、合作能力和创造力，这些是未来竞争力的核心。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">人工智能工程师</div>
+      <p>从技术视角看，AI擅长处理海量数据和模式识别，但缺乏真正的理解和创造力。中学生学习AI，不必人人会编程，但要理解其基本原理和局限，比如算法偏见、数据隐私等。未来，人机协作是常态，学会与AI有效沟通、善用工具解决问题，是必备素养。同时，基础学科如数学、物理依然重要，它们是创新的根基。</p>
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 观点碰撞 ============ -->
+  
+  <section class="debate">
+    <h2>⚔️ 观点碰撞</h2>
+    <div class="debate-topic">本期话题：AI进课堂：辅助还是替代？</div>
+    <div class="debate-sides">
+      
+      <div class="side side-a">
+        <span class="side-label">观点 A</span>
+        AI能精准分析学情、提供个性化练习，极大提升教学效率。在师资不足的地区，AI助教可以弥补资源缺口，让优质教育惠及更多学生。技术赋能教育是大势所趋，应积极拥抱。
+      </div>
+      
+      
+      <div class="side side-b">
+        <span class="side-label">观点 B</span>
+        教育不仅是知识传递，更是情感交流、价值观塑造和人格培养。AI无法替代教师的言传身教和课堂上的即时互动。过度依赖技术可能削弱师生关系，甚至加剧教育不公平。
+      </div>
+      
+    </div>
+    
+    <div class="stance">
+      <span class="stance-label">🤔 AI 的立场</span>
+      双方观点各有前提：A方假设AI能有效提升效率且资源匮乏是主要矛盾；B方强调教育的育人本质不可替代。实际上，AI是工具，教师是主导，二者应互补而非对立。关键在于明确边界：AI负责重复性、数据化工作，教师聚焦创造性、情感性育人。
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 本周思考题 ============ -->
+  
+  <section class="discussion">
+    <h2>💡 本周思考题</h2>
+    <div class="question">本周新闻中，中国在G20峰会提出全球治理方案，同时国内科技突破不断。有人认为，中国正从“参与者”变为“引领者”。你如何看待这种角色转变？请结合具体新闻事件，谈谈你的理解。</div>
+    
+    <div class="hints">
+      <div class="hints-title">🧭 思路提示</div>
+      <ul><li>回顾G20峰会上中国提出的主张，如“三个始终有利于”、全球治理倡议等。</li><li>联系国内科技成就，如可重复使用火箭、超导研究突破，思考其国际意义。</li><li>考虑中国在国际事务中的历史角色变化，从加入WTO到主办G20，对比分析。</li></ul>
+    </div>
+    
+    
+    <div class="writing-tips">
+      <div class="hints-title">✍️ 写作建议</div>
+      <p>写作时，先明确观点，再选取2-3个新闻事件作为论据，避免泛泛而谈。可以从小处切入，比如一项技术突破如何影响中国在国际标准制定中的话语权。注意平衡成就与挑战，体现辩证思考。结尾可联系自身，作为中学生如何为未来角色做准备。</p>
+    </div>
+    
+  </section>
+  
+
+  <footer>
+    <div><span class="brand">大少年新闻周报</span> · 每周六更新</div>
+    <div>由 DeepSeek 生成分析 · 数据来自新华网、人民网等公开新闻源</div>
+    <div>本报告仅供学习参考</div>
+  </footer>
+</div>
+</body>
+</html>
