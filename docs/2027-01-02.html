@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大少年新闻周报 · 2027-01-02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #1a1a1a; line-height: 1.75;
+    padding: 16px; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* ===== 封面 ===== */
+  .cover {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffb347 100%);
+    color: #fff; padding: 44px 34px; border-radius: 20px;
+    margin-bottom: 26px; box-shadow: 0 12px 32px rgba(255,107,53,0.22);
+    position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ""; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: -80px; right: 60px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cover-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 5px 14px; border-radius: 20px; font-size: 13px;
+    margin-bottom: 16px; backdrop-filter: blur(4px);
+  }
+  .cover h1 { font-size: 32px; margin-bottom: 18px; letter-spacing: 1px; }
+  .cover .headline {
+    font-size: 19px; line-height: 1.6; font-weight: 500;
+    padding: 16px 20px; background: rgba(255,255,255,0.16);
+    border-radius: 12px; margin-bottom: 20px; backdrop-filter: blur(4px);
+  }
+  .cover .keywords { margin-bottom: 22px; }
+  .cover .keyword {
+    display: inline-block; background: rgba(255,255,255,0.28);
+    padding: 4px 12px; border-radius: 14px; font-size: 13px;
+    margin: 0 8px 8px 0;
+  }
+  .cover .points { list-style: none; }
+  .cover .points li {
+    padding: 8px 0 8px 24px; position: relative; font-size: 15px;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+  }
+  .cover .points li:last-child { border-bottom: none; }
+  .cover .points li::before {
+    content: "▸"; position: absolute; left: 0; opacity: 0.85;
+  }
+
+  /* ===== 栏目 ===== */
+  .category {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px solid #f5f5f5;
+  }
+  .category-title .icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: linear-gradient(135deg, #ff6b35, #f7931e);
+    box-shadow: 0 4px 12px rgba(255,107,53,0.25);
+  }
+  .category-title h2 { font-size: 22px; color: #ff6b35; font-weight: 700; }
+
+  .overview {
+    background: linear-gradient(135deg, #fff8f3 0%, #fff3ec 100%);
+    padding: 20px 22px; border-radius: 14px; margin-bottom: 26px;
+    font-size: 15px; color: #444; line-height: 1.8;
+    border-left: 4px solid #ffb347;
+  }
+
+  /* ===== 重点新闻 ===== */
+  .highlight {
+    padding-top: 24px; margin-top: 24px; border-top: 1px dashed #ebeef2;
+  }
+  .highlight:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+  .highlight h3 {
+    font-size: 18px; margin-bottom: 10px; line-height: 1.5; color: #222;
+  }
+  .highlight .meta {
+    font-size: 13px; color: #999; margin-bottom: 18px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .highlight .meta .source-tag {
+    background: #f5f5f5; color: #666; padding: 2px 10px;
+    border-radius: 10px; font-size: 12px;
+  }
+  .highlight .meta a { color: #ff6b35; text-decoration: none; font-weight: 500; }
+  .highlight .meta a:hover { text-decoration: underline; }
+
+  .dimension {
+    margin-bottom: 12px; padding: 14px 18px;
+    background: #fafbfc; border-radius: 12px;
+    border-left: 4px solid #ddd; transition: background 0.2s;
+  }
+  .dimension:hover { background: #f5f7fa; }
+  .dimension .label {
+    font-weight: 600; font-size: 13px; margin-bottom: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .dimension p { font-size: 14px; color: #333; line-height: 1.8; }
+  .dimension.knowledge { border-left-color: #4a90e2; }
+  .dimension.knowledge .label { color: #4a90e2; }
+  .dimension.history { border-left-color: #8e6e53; }
+  .dimension.history .label { color: #8e6e53; }
+  .dimension.global { border-left-color: #16a085; }
+  .dimension.global .label { color: #16a085; }
+  .dimension.thinking { border-left-color: #9b59b6; }
+  .dimension.thinking .label { color: #9b59b6; }
+  .dimension.subject { border-left-color: #27ae60; }
+  .dimension.subject .label { color: #27ae60; }
+  .dimension.writing { border-left-color: #e67e22; }
+  .dimension.writing .label { color: #e67e22; }
+
+  /* ===== 时事薯条 ===== */
+  .fries-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  .fries-card {
+    background: #fffdf5; border-radius: 12px; padding: 14px 18px;
+    border-left: 4px solid #f5b041;
+  }
+  .fries-card .fries-title {
+    font-size: 15px; font-weight: 600; color: #333; margin-bottom: 6px;
+  }
+  .fries-card .fries-comment {
+    font-size: 13px; color: #666; margin-bottom: 6px;
+  }
+  .fries-card .fries-knowledge {
+    font-size: 12px; color: #d68910;
+    background: #fff8e6; padding: 4px 10px; border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* ===== 副刊 ===== */
+  .supplement {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff; border-radius: 20px; padding: 36px 32px;
+    margin-bottom: 24px; box-shadow: 0 8px 24px rgba(44,62,80,0.2);
+  }
+  .supplement h2 {
+    font-size: 24px; margin-bottom: 10px; display: flex;
+    align-items: center; gap: 10px; color: #fff;
+  }
+  .supplement .topic {
+    font-size: 15px; opacity: 0.85; margin-bottom: 26px;
+    padding-left: 34px;
+  }
+  .perspective {
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 14px;
+    border-left: 3px solid #ffb347;
+    backdrop-filter: blur(4px);
+  }
+  .perspective:last-child { margin-bottom: 0; }
+  .perspective .role {
+    font-size: 13px; font-weight: 600; color: #ffb347;
+    margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .perspective p { font-size: 14px; line-height: 1.85; color: #eaeaea; }
+
+  /* ===== 观点碰撞 ===== */
+  .debate {
+    background: #fff; border-radius: 20px; padding: 34px 32px;
+    margin-bottom: 24px; box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+  }
+  .debate h2 {
+    font-size: 22px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; color: #c0392b;
+  }
+  .debate .debate-topic {
+    font-size: 16px; color: #555; margin-bottom: 24px;
+    padding-left: 34px;
+  }
+  .debate-sides {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .debate-sides { grid-template-columns: 1fr; }
+  }
+  .side {
+    padding: 18px 20px; border-radius: 14px; font-size: 14px; line-height: 1.8;
+  }
+  .side-a {
+    background: #eaf4fd; border-left: 4px solid #3498db; color: #2c3e50;
+  }
+  .side-b {
+    background: #fdeaea; border-left: 4px solid #e74c3c; color: #2c3e50;
+  }
+  .side .side-label {
+    font-weight: 700; font-size: 13px; margin-bottom: 8px; display: block;
+  }
+  .side-a .side-label { color: #3498db; }
+  .side-b .side-label { color: #e74c3c; }
+  .stance {
+    background: #f8f9fa; padding: 18px 20px; border-radius: 14px;
+    border-left: 4px solid #95a5a6; font-size: 14px; line-height: 1.8;
+    color: #444;
+  }
+  .stance .stance-label {
+    font-weight: 700; font-size: 13px; color: #7f8c8d;
+    margin-bottom: 8px; display: block;
+  }
+
+  /* ===== 思考题 ===== */
+  .discussion {
+    background: linear-gradient(135deg, #fffbea 0%, #fff5d6 100%);
+    border-radius: 20px; padding: 34px 32px; margin-bottom: 24px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+    border: 1px solid #ffe4a8;
+  }
+  .discussion h2 {
+    font-size: 22px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px; color: #d68910;
+  }
+  .discussion .question {
+    font-size: 17px; font-weight: 600; color: #333;
+    padding: 18px 20px; background: #fff; border-radius: 12px;
+    margin-bottom: 20px; line-height: 1.7;
+    border-left: 4px solid #f5b041;
+  }
+  .hints-title {
+    font-size: 14px; font-weight: 600; color: #d68910;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hints ul { list-style: none; margin-bottom: 20px; }
+  .hints li {
+    padding: 8px 0 8px 22px; position: relative;
+    font-size: 14px; color: #555;
+  }
+  .hints li::before {
+    content: "○"; position: absolute; left: 0; color: #f5b041;
+    font-weight: bold;
+  }
+  .writing-tips {
+    background: #fff; border-radius: 12px; padding: 16px 20px;
+  }
+  .writing-tips p { font-size: 14px; color: #555; line-height: 1.8; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center; color: #999; font-size: 13px;
+    padding: 32px 0 12px; line-height: 1.8;
+  }
+  footer .brand { color: #ff6b35; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ 封面导读 ============ -->
+  
+  <header class="cover">
+    <div class="cover-badge">📅 2027-01-02 · 每周六更新</div>
+    <h1>📰 大少年新闻周报</h1>
+    <div class="headline">新年贺词里读懂中国，奋进路上看见少年</div>
+    
+    <div class="keywords">
+      <span class="keyword"># 新年贺词</span><span class="keyword"># 大冬会</span><span class="keyword"># 航天新纪录</span><span class="keyword"># 教育强国</span><span class="keyword"># 文化自信</span>
+    </div>
+    
+    
+    <ul class="points">
+      <li>习近平主席新年贺词引发热烈反响</li><li>2027元旦档票房破2亿，文化消费回暖</li><li>长春大冬会火炬传递，青春燃动冰雪</li><li>2026年中国航天发射99次创纪录</li><li>教育强国建设未来五年施工图出炉</li>
+    </ul>
+    
+  </header>
+  
+
+  <!-- ============ 各栏目 ============ -->
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔥</div>
+      <h2>头条</h2>
+    </div>
+
+    <div class="overview">本周头条聚焦习近平主席2027年新年贺词及全国政协新年茶话会重要讲话，各界反响热烈。贺词回顾成就、展望未来，强调团结一心走好新的长征路，引发广大干部群众共鸣。同时，第十一次全国台湾同胞代表会议在京召开，乡村振兴责任制实施办法公布，疫情防控转段平稳有序推进，习近平主席将向《生物多样性公约》第十五次缔约方大会致辞，展现大国担当。这些新闻关系国家发展大局，也与我们每个人的生活紧密相连，值得中学生认真了解。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>团结一心拼搏进取 走好新的长征路——习近平主席二〇二七年新年贺词引发热烈反响</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202701/t20270102_20072745.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>新年贺词是中国国家主席每年12月31日发表的重要讲话，回顾过去一年成就，展望新的一年。2027年新年贺词中“走好新的长征路”寓意深远：长征是1934-1936年中国工农红军战略转移的壮举，如今“新长征”指实现中华民族伟大复兴的征程。贺词常提及具体成就，如平陆运河等重大工程，展现国家发展步伐。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>新年贺词传统始于2014年，但国家领导人发表新年讲话早有先例。从1990年代起，中国领导人通过媒体发表新年致辞。2014年习近平首次发表新年贺词，此后成为年度惯例，内容从国内发展扩展到全球治理，体现中国日益走近世界舞台中央。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>各国领导人新年致辞风格各异：美国总统发表国情咨文，英国女王有圣诞致辞，俄罗斯总统发表新年贺词。中国的新年贺词兼顾国内团结与国际担当，强调“人类命运共同体”，与其他国家相比更注重集体奋斗和全球合作。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>新年贺词为何强调“长征”？可以思考：长征精神在当代如何传承？国家叙事如何凝聚社会共识？作为学生，你的“新长征”是什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》九年级上册第四单元“和谐与梦想”·第八课“中国人 中国梦”；人教版《中国历史》八年级上册第五单元“从国共合作到国共对立”·第17课“中国工农红军长征”。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：传承长征精神，走好新时代的长征路。开头示例：新年的钟声敲响，习近平主席的话语在耳边回荡——“走好新的长征路”。八十多年前，红军战士用双脚丈量信仰；今天，我们这一代人要用知识和担当，走好属于我们的长征。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>中共中央办公厅 国务院办公厅印发《乡村振兴责任制实施办法》</h3>
+      <div class="meta">
+        <span class="source-tag">新华网</span>
+        <a href="http://www.news.cn/politics/2022-12/14/c_1129206017.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>《乡村振兴责任制实施办法》是2022年中共中央办公厅、国务院办公厅印发的文件，明确五级书记抓乡村振兴的责任，规定考核监督机制。乡村振兴战略是2017年党的十九大提出的，总要求是“产业兴旺、生态宜居、乡风文明、治理有效、生活富裕”。该办法将责任具体化，确保政策落地。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国农村改革从1978年家庭联产承包责任制开始，2006年取消农业税，2015年启动脱贫攻坚，2020年全面建成小康社会。2021年脱贫攻坚战取得全面胜利后，“三农”工作重心转向乡村振兴。责任制的建立标志着乡村振兴进入制度化推进阶段。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>各国乡村振兴模式不同：日本“一村一品”运动、韩国“新村运动”、欧盟共同农业政策。中国乡村振兴强调政府主导、农民主体，通过责任制确保执行，这种自上而下的责任体系在世界上具有独特性。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>乡村振兴为什么需要“责任制”？考核监督如何避免形式主义？作为中学生，你能为家乡振兴做些什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》九年级上册第一单元“富强与创新”·第二课“走向共同富裕”；人教版《地理》八年级下册第六章“北方地区”·第二节“白山黑水——东北三省”（涉及农业与乡村发展）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：家乡的变化，乡村振兴。开头示例：去年回老家，泥泞的土路变成了柏油路，村口的荒地上建起了文化广场。爷爷说，这是乡村振兴带来的变化。如今，《乡村振兴责任制实施办法》让这份变化有了制度的保障。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🇨🇳</div>
+      <h2>中国</h2>
+    </div>
+
+    <div class="overview">本周国内新闻丰富多彩：长春大冬会火炬传递点燃冰雪激情，2027元旦档票房破2亿显示文化市场活力，各地聚焦群众急难愁盼办好民生实事。新年贺词提到平陆运河等重大工程，展现国家发展步伐。同时，南京举行第九个国家公祭日，铭记历史、珍爱和平。疫情防控方面，专家就老年人接种疫苗、防治奥密克戎等热点问题答疑解惑，重点人群健康管理受到关注。这些新闻既有国家大事，也有生活小事，帮助我们读懂中国。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>平陆运河，新年贺词为何提到这项工程</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/xtt/202701/t20270102_20072743.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>平陆运河是新中国成立以来建设的第一条江海连通大运河，全长约135公里，连通西江与钦江，可通航5000吨级船舶。它缩短西江中上游地区入海航程约560公里，是西部陆海新通道的骨干工程。2022年8月开工，预计2026年底主体建成。新年贺词提及它，彰显国家重大基础设施建设的成就。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国大运河历史悠久：京杭大运河始于春秋，隋唐形成体系，元明清成为漕运命脉。平陆运河是继京杭大运河后，中国时隔千年再次建设的大运河，标志着内河航运的复兴。它也是孙中山《建国方略》中曾设想的工程，如今梦想成真。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>全球著名运河如苏伊士运河、巴拿马运河，均缩短航程、促进贸易。平陆运河是中国内河航运网的关键一笔，与“一带一路”倡议相呼应，展现中国在基础设施互联互通上的全球影响力。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>为什么千年之后中国再次开凿大运河？重大工程对区域发展有何带动作用？如何平衡工程建设与生态保护？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《地理》八年级上册第二章“中国的自然环境”·第三节“河流”；人教版《地理》八年级下册第七章“南方地区”·第二节“鱼米之乡——长江三角洲地区”（涉及水运）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：大国工程，家乡变迁。开头示例：新年贺词中提到了平陆运河，这条连接西江与大海的“黄金水道”，让我想起爷爷常说的“要想富，先修路”。如今，水路也成了致富路。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>青春之火燃动冰雪双城——长春大冬会火炬传递活动侧记</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202701/t20270102_20072736.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>世界大学生冬季运动会（大冬会）是国际大学生体育联合会主办的世界综合性冬季运动会，每两年举办一届。2027年长春大冬会是继2009年哈尔滨大冬会后，中国再次举办该赛事。火炬传递在长春和吉林市双城举行，展现冰雪运动魅力与青年活力。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国冰雪运动历史悠久，但现代冰雪赛事起步较晚。2009年哈尔滨大冬会是中国首次举办世界综合性冬季运动会。2022年北京冬奥会成功举办，推动中国冰雪运动跨越式发展，“带动三亿人参与冰雪运动”成为现实。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>大冬会规模仅次于冬奥会，各国大学生运动员在此竞技。挪威、俄罗斯等冰雪强国表现突出。中国通过举办大冬会，提升冰雪运动水平，促进国际青年交流，展现开放自信的形象。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>体育赛事如何促进城市发展？冰雪运动为何在青少年中流行？大型赛事对志愿者精神有何影响？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《体育与健康》七年级全一册“冰雪运动”；人教版《地理》八年级下册第六章“北方地区”·第一节“自然特征与农业”（涉及东北冰雪资源）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：青春与冰雪，运动与梦想。开头示例：火炬在长春的冰雪中传递，青春的热血在寒冬里沸腾。大冬会不仅是竞技的舞台，更是年轻人交流的桥梁。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌍</div>
+      <h2>世界</h2>
+    </div>
+
+    <div class="overview">本周世界新闻呈现多元图景：全球跨入2027年，各地民众许下新年愿望；中国共产党在奋斗中保持前行活力，中国特色大国外交续写和平发展合作共赢篇章。中国超级工厂助力绿色能源装备丰富全球供给，元首外交引领双向奔赴。同时，BQ.1变异毒株引发关注，专家及时科普澄清。国际方面，韩正将赴法国出席联合国海洋大会，韩国调查投票系统“缺票”案，英国撤离在伊朗工作人员，美国对伊朗发动新一轮军事打击。世界并不太平，更需我们开阔视野、理性观察。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>中国特色大国外交续写和平、发展、合作、共赢时代篇章</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/xtt/202612/t20261231_20072527.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中国特色大国外交以“和平发展”为旗帜，推动构建人类命运共同体。2026年，中国元首外交活跃，出席多场国际会议，提出全球发展倡议、全球安全倡议、全球文明倡议。中国坚持不干涉内政，通过对话协商解决争端，与各国共享发展机遇。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>新中国成立初期提出和平共处五项原则，1970年代恢复联合国合法席位，2001年加入世贸组织，2013年提出“一带一路”倡议。中国特色大国外交在新时代不断拓展，从参与者变为引领者。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国推行“印太战略”，欧盟强调“战略自主”，俄罗斯注重双边关系。中国外交强调多边主义，在联合国、G20等平台发挥建设性作用，与各国共同应对全球挑战。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>大国外交如何影响普通人的生活？中国在国际事务中应扮演什么角色？如何理解“人类命运共同体”？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》九年级下册第一单元“我们共同的世界”·第二课“构建人类命运共同体”；人教版《历史》八年级下册第五单元“国防建设与外交成就”·第17课“外交事业的发展”。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：中国与世界，合作共赢。开头示例：从“一带一路”到人类命运共同体，中国外交的每一步都在书写和平发展的篇章。作为新时代青年，我们既是见证者，也是未来的参与者。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>超级工厂助力中国绿色能源装备丰富全球供给</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261229_20072169.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>中国是全球最大的可再生能源装备制造国，风电、光伏产业规模居世界第一。超级工厂指高度自动化、智能化的制造基地，如光伏组件“灯塔工厂”。中国绿色能源装备出口到全球，助力各国能源转型，降低清洁能源成本。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国新能源产业从2000年代初起步，通过政策扶持和技术引进，逐步实现自主创新。2010年代光伏产业经历洗牌，如今中国光伏组件产量占全球70%以上。风电装机容量连续多年世界第一。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>欧盟提出“绿色协议”，美国推动清洁能源制造回流。中国凭借规模优势和完整产业链，成为全球绿色能源装备的主要供应国，为全球减排作出贡献。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>中国绿色能源装备为何能走向世界？产业优势如何转化为全球影响力？绿色转型中，中国面临哪些挑战？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《地理》八年级上册第三章“中国的自然资源”·第三节“水资源”（涉及水能）；人教版《物理》九年级全一册第二十章“电与磁”·第5节“磁生电”（涉及发电原理）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：绿色发展与全球责任。开头示例：在江苏的超级工厂里，机械臂挥舞，一片片光伏板下线，它们将漂洋过海，为世界送去清洁电力。这是中国制造的力量，也是中国对全球气候治理的贡献。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🔬</div>
+      <h2>科学</h2>
+    </div>
+
+    <div class="overview">本周科学新闻兼顾防疫与前沿：国务院联防联控机制发布老年人健康防护指南，专家就居家用药、疫苗接种等答疑解惑，国家卫健委发布第二剂次加强免疫接种方案。基础研究方面，2亿年前蝈蝈嗓门有多高？化石研究给出答案。航天领域，2026年中国航天发射99次创纪录，神舟十五号乘组太空出差，航天强国新征程令人振奋。此外，从郑国渠到科技田，“关中粮仓”产量创新高，科技赋能农业。这些新闻让我们看到科学既守护健康，也探索未知。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>2亿年前蝈蝈嗓门有多高？化石研究得出答案</h3>
+      <div class="meta">
+        <span class="source-tag">新华网</span>
+        <a href="http://www.news.cn/politics/2022-12/14/c_1129206396.htm" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>2022年12月13日，《美国科学院院报》（PNAS）发表中国科学院南京地质古生物研究所成果：通过对全球1000多块螽斯化石研究，重建了2.4亿年前螽斯的鸣声频率。研究发现，中生代早期螽斯已能发出高频鸣声，可能与当时环境有关。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>昆虫鸣声研究始于20世纪，但化石鸣声重建是新兴领域。中国古生物学家利用显微CT和声学模拟，首次揭示远古昆虫的“声音世界”，为理解昆虫演化与环境适应提供新视角。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国、德国等国也在开展古声学研究，但中国在螽斯化石材料和方法上领先。这项成果彰显中国古生物学研究的国际影响力。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>研究远古昆虫的鸣声有什么意义？科技如何帮助我们“聆听”历史？基础科学研究如何影响未来？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《生物》八年级上册第五单元“生物圈中的其他生物”·第二章“动物的运动和行为”·第三节“社会行为”（涉及昆虫通讯）；人教版《物理》八年级上册第二章“声现象”。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：科学探索，聆听远古。开头示例：2亿年前，一只蝈蝈在丛林中鸣叫，它的歌声被时间封存。今天，科学家用化石和计算机，让我们听到了来自远古的声音。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>帧藏2026｜这一年，中国的航天答卷</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202701/t20270101_20072690.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>2026年中国航天成就斐然：空间站常态化运营，嫦娥七号月球探测，天问二号小行星探测，商业航天蓬勃发展。中国航天坚持自主创新，从“跟跑”到“并跑”部分“领跑”，为人类太空探索贡献中国智慧。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国航天始于1956年，1970年东方红一号卫星上天，2003年神舟五号载人飞行，2020年嫦娥五号采样返回，2022年空间站建成。2026年是中国航天创建70周年，成就举世瞩目。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>美国主导国际空间站，俄罗斯航天底蕴深厚，欧洲合作发展。中国空间站向世界开放，已有多个国家提出合作申请，体现开放包容。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>航天探索如何改变我们的生活？中国航天精神是什么？商业航天将带来哪些机遇？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《物理》八年级上册第一章“机械运动”（涉及运动相对性）；人教版《地理》七年级上册第一章“地球和地图”（涉及宇宙环境）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：航天梦，中国梦。开头示例：2026年，中国航天员在空间站拍下地球的日出，那一刻，无数孩子的航天梦被点亮。中国航天，正以坚实的步伐，走向更远的星辰大海。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🎨</div>
+      <h2>文化</h2>
+    </div>
+
+    <div class="overview">本周文化新闻充满年味与传承：全国少先队辅导员收到2027年新年贺词，带领队员跑好历史接力赛。文物回归故事跨越山海，遗珍归来激发家国情怀。贵州黔西非遗剪纸、江苏如皋木偶、贵州玉屏箫笛、江苏海安葫芦烙画等非遗体验活动润泽童心，传统文化在校园焕发生机。博物馆延时开放、新展亮相，跨年夜有了打卡新去处；青年舒压艺术空间启幕，共青团中央举办“青年文化跨年夜·非遗焕彩”活动。文化自信在丰富多彩的活动中悄然生长。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>跨越山海，遗珍归来！带你了解文物背后的回归故事</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202612/t20261227_20071987.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>文物回归是指流失海外的中国文物通过购回、捐赠、追索等方式回到祖国。近年来，圆明园兽首、青铜器等陆续回归。2026年，又有一批珍贵文物从海外回归，背后是外交努力、法律支持和爱国人士的奉献。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>近代以来，因战争和非法贸易，大量中国文物流失海外，据联合国教科文组织统计，全球47个国家200多家博物馆藏有中国文物164万件。新中国成立后，通过多种方式促进文物回归，2002年启动“国家重点珍贵文物征集专项经费”。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>希腊追索帕特农神庙雕塑，埃及追索罗塞塔石碑，各国都在努力追索流失文物。中国通过国际公约和双边协定，加强与各国合作，推动文物回归。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>文物回归为何重要？如何平衡文物保护与文化交流？青少年能为文化传承做什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《历史》八年级上册第一单元“中国开始沦为半殖民地半封建社会”·第1课“鸦片战争”（涉及文物流失）；人教版《道德与法治》九年级上册第五单元“守望精神家园”·第七课“中华一家亲”（涉及文化认同）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：守护文化根脉，传承中华文明。开头示例：当青铜器从海外归来，它的每一道纹路都在诉说乡愁。文物回归，不仅是物的回归，更是民族记忆的回归。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>带领队员一起跑好历史接力赛——给全国少先队辅导员的2027年新年贺词</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202701/t20270101_20072665.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>少先队辅导员是少先队员的指导者，负责组织活动、思想引领。新年贺词中“跑好历史接力赛”寓意深刻：少先队员是共产主义接班人，辅导员要引导他们传承红色基因，成长为担当民族复兴大任的时代新人。</p></div>
+      <div class="dimension history">
+        <span class="label">📜 历史纵深</span><p>中国少年先锋队成立于1949年，前身是劳动童子团、儿童团。少先队辅导员制度自1950年代建立，多年来在青少年思想教育中发挥重要作用。</p></div>
+      <div class="dimension global">
+        <span class="label">🌐 全球对比</span><p>各国青少年组织各有特色：美国童子军注重户外技能，日本儿童会培养集体意识，中国少先队强调爱国主义和集体主义。</p></div>
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>少先队辅导员如何影响青少年成长？红色教育在新时代如何创新？青少年如何接过历史的接力棒？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>人教版《道德与法治》七年级上册第一单元“成长的节拍”·第三课“发现自己”（涉及自我成长）；人教版《道德与法治》八年级上册第三单元“勇担社会责任”·第七课“积极奉献社会”。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>主题：传承红色基因，争做时代新人。开头示例：新年贺词中，辅导员被比作“历史接力赛”的教练。在操场上，红领巾飘扬，我们奔跑着，接过前辈的接力棒，奔向民族的未来。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">📖</div>
+      <h2>教育</h2>
+    </div>
+
+    <div class="overview">本周教育新闻聚焦改革与发展：教育部、财政部推进义务教育薄弱环节改善与能力提升，四项重点任务明确。教育强国建设未来五年施工图出炉，把教育强国战略基点筑得更牢。湖南师范大学“行走的思政课”长成一本教材，河南理工大学用智能体破解跨学科培养难题，多个教育专项基金在安徽设立。全国教育辟谣平台上线，助力清朗网络空间。校园健康、太极拳进校园、书香校园等活动展现学生蓬勃风貌。教育是国之大计，这些变化与我们息息相关。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>四项重点任务！教育部、财政部进一步推进义务教育薄弱环节改善与能力提升工作</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202612/t20261228_20072108.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>这项政策是义务教育薄弱环节改善与能力提升计划的延续。自“全面改薄”以来，国家持续投入改善农村和贫困地区学校办学条件。新阶段聚焦四项重点任务：补齐教室、宿舍、食堂等硬件短板；加强教师队伍建设；推动信息化建设；提升学校管理水平。这体现了从“有学上”到“上好学”的转变，旨在缩小城乡、区域、校际差距，促进教育公平。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>教育公平是社会公平的重要基础。政策倾斜薄弱环节，但钱怎么花、效果如何评估？如果只是盖楼买设备，而师资和课程跟不上，能真正提升质量吗？同学们可以思考：你所在的学校有哪些“薄弱环节”？改善它们需要什么？除了政府投入，社会、学校、家庭还能做什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（人教版）八年级下册第四单元·崇尚法治精神（公平正义）；地理（人教版）八年级上册第四章·中国的经济发展（区域差异）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：当城市孩子用上智慧黑板时，一些乡村学校可能还在为漏雨的教室发愁。教育部和财政部的新政策，像一场及时雨，瞄准了义务教育的“薄弱环节”。但这场雨能否真正滋润每一棵幼苗？</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>湖南师范大学巧用“行走的思政课”案例成果——一堂思政课“长”成一本教材</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzcg/xwy/wzxw/202612/t20261231_2111561298.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“行走的思政课”是思政课改革的一种创新形式，强调实践教学，让学生走出教室，在红色遗址、田间地头、工厂社区中学习。湖南师范大学将多年积累的实践案例系统化，编写成教材，实现了从“活动”到“课程”的升华。这反映了思政课从灌输式向体验式、探究式转变的趋势，也体现了教学成果的固化与共享。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>思政课一定要在教室里上吗？把课堂搬到社会生活中，学习效果会更好吗？教材通常由专家编写，一线教师的实践案例能成为教材，这是否意味着“自下而上”的教育创新更有生命力？同学们可以想想：你经历过哪些难忘的“行走课堂”？如果让你设计一节思政课，你会去哪里？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（人教版）九年级上册第二单元·民主与法治（参与民主生活）；历史（部编版）八年级上册第六单元·中华民族的抗日战争（爱国主义教育）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：谁说思政课只能念课本？湖南师范大学的师生把课堂搬到了红色景点、乡村田野，还把案例编成了教材。原来，一堂好课真的可以“走”出来，甚至“长”成一本书。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">⚽</div>
+      <h2>体育</h2>
+    </div>
+
+    <div class="overview">本周体育新闻激情洋溢：2026年中国体育健儿共获148个世界冠军，成绩斐然。长春大冬会火炬传递，冰雪名将送祝福，青春燃动冰雪双城。第三届全国青少年三大球运动会女子U18排球比赛举行，湖南新田冬日暖阳下快乐篮球。冠军榜样入校园，奥运健儿公益服务激励青春。赛娅获得国际跳棋世界杯年度总冠军，中国健身健美冠军总决赛收官。2027年体育工作部署，公共体育场馆免费或低收费开放名单公布，2025年全国体育产业总规模超4万亿元。体育强国步履坚实。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>2026年中国体育健儿共获148个世界冠军</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/pic/yctp/202612/t20261230_20072321.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>世界冠军数量是衡量一国竞技体育水平的重要指标。2026年中国运动员在奥运会、世锦赛、世界杯等国际大赛中斩获148个世界冠军，涵盖跳水、举重、乒乓球、羽毛球、游泳、田径等多个项目。这背后是举国体制与科学训练的结合，也是运动员、教练员和保障团队共同努力的结果。同时，冠军数量多也引发对项目均衡发展、后备人才培养的思考。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>148个世界冠军令人自豪，但冠军数量是体育强国的唯一标志吗？我们是否也应关注大众体育、青少年体质和体育产业？竞技体育的“举国体制”与市场化改革如何平衡？同学们可以讨论：你最喜欢的体育明星是谁？他们的成功对你有什么启发？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>体育与健康（人教版）七年级全一册第二章·田径（奥林匹克运动）；道德与法治（人教版）九年级上册第一单元·富强与创新（创新驱动发展）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：148个世界冠军！2026年中国体育健儿交出了一份亮眼的成绩单。从跳水梦之队到田径新星，每一枚金牌背后都是汗水与坚持。但冠军之外，体育还意味着什么？</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>冠军榜样入校园 匠心初心励青春——“奥运健儿公益服务大课堂”活动举行</h3>
+      <div class="meta">
+        <span class="source-tag">华奥星空</span>
+        <a href="https://www.sports.cn/tcdt/tcgldt/2026/1231/720780.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“奥运健儿公益服务大课堂”是国家体育总局推动的公益活动，组织奥运冠军、世界冠军走进校园，与学生互动，分享训练故事，传授运动技能。这类活动旨在发挥冠军的榜样作用，激发青少年对体育的兴趣，传播拼搏精神和健康理念。它也是体教融合的一种实践，让专业体育资源惠及普通学生。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>冠军进校园，是“追星”还是“追精神”？榜样的力量能持续多久？一次活动能改变学生的运动习惯吗？同学们可以思考：你希望哪位冠军来你的学校？如果冠军只来一天，怎样才能让体育精神真正留在校园？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>体育与健康（人教版）七年级全一册第一章·体育与健康理论知识（科学锻炼）；道德与法治（人教版）八年级上册第二单元·遵守社会规则（尊重他人）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：当奥运冠军出现在操场，全校沸腾了。但热闹过后，有多少孩子会因此爱上运动？冠军榜样入校园，不只是为了签名合影，更是一堂关于坚持与梦想的公开课。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">💰</div>
+      <h2>经济</h2>
+    </div>
+
+    <div class="overview">本周经济新闻稳中求进：年终特稿从一件快递看中国经济动能之变，看中国经济三本账读懂韧性与活力。各地节日市场供应量足价稳，“好房子”激活消费新动能，加快动能转换推动经济转型发展。2026中国经济回眸激活“大”的潜能、激发“进”的动能。产业和就业当算“一本账”，服务贸易提质向优，开放活力加速释放。山西加快能源企业复工复产确保煤炭产量，加强和完善现代金融监管守住风险底线。这些新闻帮助我们理解国家经济脉动。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>（年终特稿）一件快递里的中国经济动能之变</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202701/t20270101_20072684.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>快递业是观察中国经济的一扇窗口。一件快递从下单到送达，涉及电商平台、仓储、分拣、运输、末端配送等多个环节，背后是数字技术、交通网络、劳动力市场等的支撑。近年来，快递量持续增长，但增速放缓，行业从“价格战”转向“服务战”，绿色包装、智能分拣、无人机配送等新动能不断涌现，折射出中国经济从高速增长向高质量发展转变。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>你平均多久收一次快递？快递越来越快，是好事吗？它带来了便利，但也产生了包装垃圾、交通压力。快递业的变化如何反映中国经济的转型？同学们可以调查：你所在的小区一天有多少快递？它们来自哪里？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>地理（人教版）八年级上册第四章·中国的经济发展（交通运输）；道德与法治（人教版）九年级上册第一单元·富强与创新（高质量发展）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：双十一的包裹还没拆完，双十二又来了。一件小小的快递，背后是无数人的奔波、算法的调度和经济的脉动。从“送得快”到“送得好”，快递里的中国正在悄悄改变。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>看中国经济三本账：读懂韧性与活力丨经参年终特稿</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/roll/202701/t20270101_20072691.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>“三本账”通常指国家账（财政收支）、企业账（经营效益）、家庭账（居民收入消费）。看中国经济，不能只看GDP增速，还要看财政是否可持续、企业是否有活力、居民是否敢消费。当前中国经济面临需求收缩、供给冲击、预期转弱三重压力，但韧性强、潜力大、活力足，长期向好的基本面没有变。理解“三本账”，有助于全面把握经济形势。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>国家账本、企业账本、家庭账本，哪个更重要？如果国家减税降费，企业利润增加，但财政收入减少，这划算吗？家庭消费不振，企业产品卖给谁？同学们可以思考：你家的“账本”最近有什么变化？你感受到的经济冷暖是什么？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>道德与法治（人教版）九年级上册第一单元·富强与创新（改革开放）；数学（人教版）七年级上册第三章·一元一次方程（收支平衡）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：国家的钱花在哪？企业的利润怎么来？你家的钱够花吗？三本账，一本也不能少。读懂它们，就读懂了中国经济的韧性与活力。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🌟</div>
+      <h2>人物</h2>
+    </div>
+
+    <div class="overview">本周人物新闻关注青少年成长：2027年元旦献词“少年向新 未来向上”寄语青少年。共青团中央部署元旦春节期间关心关爱青少年工作，天水市开展“共青团·伙伴计划”暖心护航。长征精神浸润青少年心田，“健康第一”擦亮成长底色。2026年儿童青少年健康服务实事多项超额完成。北师大举办城乡基层治理论坛暨“时代青年说”，青年讲师团赴各地宣讲，新时代青年文明号创建观察，培育“胜任未来”的青年人才。这些新闻展现全社会对青少年的关爱与期待。</div>
+
+    
+    
+
+    
+    
+    <div class="highlight">
+      <h3>少年向新 未来向上——2027年元旦献词</h3>
+      <div class="meta">
+        <span class="source-tag">未来网</span>
+        <a href="https://news.k618.cn/zxbd/202701/t20270101_20072664.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>元旦献词是对过去一年的总结和对新年的展望。这篇献词以“少年向新 未来向上”为主题，鼓励青少年拥抱变化、勇于创新，将个人成长融入国家发展。献词通常回顾一年来的重大事件，点赞青少年的担当，并寄语未来。它体现了社会对年轻一代的期待，也是青少年自我激励的契机。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>新年献词年年有，今年有何不同？“向新”意味着什么？是追求新潮，还是创新思维？作为少年，你准备好“向上”了吗？同学们可以写一封给自己的新年信：过去一年你最大的成长是什么？新的一年你想尝试什么新事物？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>语文（部编版）七年级上册第一单元·写作（热爱生活，热爱写作）；道德与法治（人教版）九年级下册第三单元·走向未来的少年（少年当自强）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：2026年的最后一页翻过，2027年的第一缕阳光洒下。少年向新，未来向上——这不是一句口号，而是每个少年写给明天的承诺。</p></div>
+    </div>
+    
+    <div class="highlight">
+      <h3>长征精神浸润青少年心田</h3>
+      <div class="meta">
+        <span class="source-tag">中国教育新闻网</span>
+        <a href="http://www.jyb.cn/rmtzgjyb/202612/t20261230_2111559894.html" target="_blank">阅读原文 →</a>
+      </div>
+      <div class="dimension knowledge">
+        <span class="label">📚 知识拓展</span><p>长征精神是中国共产党和红军在长征中培育的伟大革命精神，包括不怕牺牲、艰苦奋斗、实事求是、团结互助等内涵。各地学校通过参观纪念馆、重走长征路、讲述长征故事等方式，让长征精神浸润青少年心田。在新时代，长征精神被赋予新的意义，激励青少年走好人生的“新长征”。</p></div>
+      
+      
+      <div class="dimension thinking">
+        <span class="label">💭 思辨启发</span><p>长征离我们很远，但长征精神离我们很近。今天，我们不需要爬雪山过草地，但学习中的困难、生活中的挫折，不也是需要翻越的“雪山”吗？同学们可以思考：你心中的“长征”是什么？长征精神在今天还有哪些价值？</p></div>
+      <div class="dimension subject">
+        <span class="label">🎓 学科关联</span><p>历史（部编版）八年级上册第五单元·从国共合作到国共对立（中国工农红军长征）；道德与法治（人教版）九年级上册第四单元·和谐与梦想（中国人 中国梦）。</p></div>
+      <div class="dimension writing">
+        <span class="label">✍️ 写作素材</span><p>开头示例：八十多年前，一群年轻人用双脚丈量了两万五千里。今天，另一群年轻人用故事、画笔和脚步，让长征精神重新鲜活。长征从未结束，它只是换了一种方式在延续。</p></div>
+    </div>
+    
+  </section>
+  
+  <section class="category">
+    <div class="category-title">
+      <div class="icon">🍟</div>
+      <h2>时事薯条</h2>
+    </div>
+
+    
+
+    
+    
+    <div class="fries-grid">
+      
+      <div class="fries-card">
+        <div class="fries-title">习近平新年贺词引反响</div>
+        <div class="fries-comment">💬 贺词温暖人心，团结一心走好新长征路。</div>
+        <span class="fries-knowledge">📚 新年贺词传递国家发展信号（道德与法治）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">长春大冬会火炬传递</div>
+        <div class="fries-comment">💬 冰雪双城燃青春，大冬会点燃运动热情。</div>
+        <span class="fries-knowledge">📚 大型体育赛事促进城市发展（地理）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">元旦档票房破2亿</div>
+        <div class="fries-comment">💬 文化消费回暖，好电影吸引观众回归影院。</div>
+        <span class="fries-knowledge">📚 文化市场供需关系影响票房（道德与法治）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">航天发射99次创纪录</div>
+        <div class="fries-comment">💬 中国航天一步一个脚印，刷新高度。</div>
+        <span class="fries-knowledge">📚 航天发射窗口与地球自转有关（地理）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">教育强国五年施工图</div>
+        <div class="fries-comment">💬 教育蓝图绘就，学生是直接受益者。</div>
+        <span class="fries-knowledge">📚 教育是民族振兴的基石（道德与法治）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">非遗剪纸迎新年</div>
+        <div class="fries-comment">💬 传统技艺进校园，文化传承润童心。</div>
+        <span class="fries-knowledge">📚 非物质文化遗产保护与传承（历史）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">2亿年前蝈蝈嗓门高</div>
+        <div class="fries-comment">💬 化石研究还原远古声音，科学真奇妙。</div>
+        <span class="fries-knowledge">📚 化石是研究生物进化的证据（生物）</span>
+      </div>
+      
+      <div class="fries-card">
+        <div class="fries-title">老年人接种疫苗答疑</div>
+        <div class="fries-comment">💬 科学防疫，保护重点人群健康。</div>
+        <span class="fries-knowledge">📚 疫苗激发免疫系统产生抗体（生物）</span>
+      </div>
+      
+    </div>
+    
+
+    
+    
+  </section>
+  
+
+  <!-- ============ 副刊 ============ -->
+  
+  <section class="supplement">
+    <h2>🎭 副刊</h2>
+    <div class="topic">本期话题：新年贺词里的中国步伐</div>
+    
+    <div class="perspective">
+      <div class="role">中学政治教师</div>
+      <p>新年贺词是观察国家发展的窗口。习近平主席在贺词中回顾过去一年成就，展望新征程，强调团结奋斗。这让学生直观感受国家发展脉络，理解“走好新的长征路”的深刻含义。贺词中提到的平陆运河等重大工程，正是国家基础设施建设的缩影，体现了以人民为中心的发展思想。在道德与法治课上，我们可以引导学生结合贺词内容，讨论个人理想与国家发展的关系，思考青少年在新时代的责任担当。贺词语言温暖有力，本身就是很好的教学素材。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">地理教师</div>
+      <p>新年贺词中提及的平陆运河，是西部陆海新通道骨干工程，连接西江和钦江，沟通珠江和北部湾。从地理视角看，它缩短了西南地区出海距离，促进区域协调发展。贺词还提到乡村振兴、绿色发展等，都与地理学科密切相关。例如，乡村振兴需要因地制宜发展特色产业，考虑地形、气候、水源等自然条件；绿色发展强调人与自然和谐共生。这些内容可以帮助学生理解国家战略的地理背景，培养区域认知和综合思维。我计划在课堂上结合贺词中的工程案例，让学生分析其地理意义。</p>
+    </div>
+    
+    <div class="perspective">
+      <div class="role">媒体评论员</div>
+      <p>新年贺词之所以引发热烈反响，在于它既宏大又具体，既总结成就又直面挑战，传递出信心和力量。从传播角度看，贺词中“团结一心”“拼搏进取”等关键词迅速成为舆论热词，说明它们击中了公众的情感共鸣点。贺词提到“一老一小”、就业、教育等民生关切，让普通人感受到国家发展与个人生活的紧密联系。作为媒体人，我们应深入解读贺词背后的政策导向，同时用鲜活故事展现贺词精神在基层的落实。中学生可以从中学习如何从新闻中提取关键信息，理解国家叙事与个人表达的关系。</p>
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 观点碰撞 ============ -->
+  
+  <section class="debate">
+    <h2>⚔️ 观点碰撞</h2>
+    <div class="debate-topic">本期话题：博物馆延时开放是否值得推广</div>
+    <div class="debate-sides">
+      
+      <div class="side side-a">
+        <span class="side-label">观点 A</span>
+        支持推广。博物馆延时开放满足了公众尤其是上班族、学生群体的文化需求，让更多人有机会走进博物馆。跨年夜等特殊时段延时开放，还能丰富城市夜间文化生活，带动周边消费。从公共服务角度看，博物馆作为公共文化设施，理应最大化利用资源，提高服务效能。当然，延时开放需要增加人力、安保等成本，但可以通过政府补贴、社会赞助等方式解决。只要管理到位，延时开放是文化惠民的好举措，值得在更多有条件的博物馆推广。
+      </div>
+      
+      
+      <div class="side side-b">
+        <span class="side-label">观点 B</span>
+        需谨慎推广。博物馆延时开放固然好，但不能一刀切。许多博物馆本身经费有限，延时开放会增加运营成本，可能影响白天正常服务质量和文物安全。而且，并非所有城市都有足够的夜间客流，盲目延时可能造成资源浪费。更重要的是，博物馆的核心功能是保护、研究和展示文物，过度追求开放时长可能本末倒置。应该根据各馆实际情况，因地制宜，比如在节假日或特定活动时延时，而非常态化。推广前需充分评估成本效益，确保文物安全和服务质量不下降。
+      </div>
+      
+    </div>
+    
+    <div class="stance">
+      <span class="stance-label">🤔 AI 的立场</span>
+      双方观点各有前提。支持方的前提是：博物馆有足够资源和管理能力应对延时开放，且公众有真实需求；反对方的前提是：博物馆经费和人力有限，延时可能带来安全和质量风险。实际上，是否推广延时开放应因馆制宜、因时制宜。对于资源充足、客流大的大型博物馆，延时开放可以常态化；对于中小型博物馆，可在节假日试点。关键是要建立科学的评估机制，平衡公众文化需求与文物保护、运营成本。无论哪种选择，都应把文物安全和观众体验放在首位。
+    </div>
+    
+  </section>
+  
+
+  <!-- ============ 本周思考题 ============ -->
+  
+  <section class="discussion">
+    <h2>💡 本周思考题</h2>
+    <div class="question">新年贺词中提到的“走好新的长征路”，作为中学生，你认为我们这一代人的“长征路”是什么？</div>
+    
+    <div class="hints">
+      <div class="hints-title">🧭 思路提示</div>
+      <ul><li>结合贺词内容，思考国家发展目标与个人成长的关系</li><li>从学习、创新、责任等角度，谈谈青少年如何接力奋斗</li><li>联系历史，理解长征精神在新时代的内涵</li></ul>
+    </div>
+    
+    
+    <div class="writing-tips">
+      <div class="hints-title">✍️ 写作建议</div>
+      <p>写作时可以先引用新年贺词中的相关语句，点明“新的长征路”的提出背景。然后结合自身实际，从学业、品德、实践等方面具体阐述你认为的“长征路”是什么，避免空喊口号。可以举一个身边的小例子，比如克服学习困难、参与志愿服务等，让文章有血有肉。最后升华到个人理想与国家发展的结合，表达新时代青少年的担当。注意结构清晰，语言真诚。</p>
+    </div>
+    
+  </section>
+  
+
+  <footer>
+    <div><span class="brand">大少年新闻周报</span> · 每周六更新</div>
+    <div>由 DeepSeek 生成分析 · 数据来自新华网、人民网等公开新闻源</div>
+    <div>本报告仅供学习参考</div>
+  </footer>
+</div>
+</body>
+</html>
